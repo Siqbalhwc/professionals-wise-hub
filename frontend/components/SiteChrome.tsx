@@ -1,12 +1,13 @@
 import { Brand } from "./Logo";
 import type { SiteSettings } from "@/lib/settings";
+import { SERVICES } from "@/lib/services";
 
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
   return (
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>Serving Canada, the United States and Europe, remotely</span>
+          <span>Remote accounting support for Canada, the United States and Europe</span>
           {settings.phone && <span className="mono">{settings.phone}</span>}
         </div>
       </div>
@@ -14,11 +15,11 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         <div className="wrap">
           <Brand />
           <nav className="nav" aria-label="Main">
-            <a href="/#services">Services</a>
-            <a href="/study">Study Hub</a>
+            <a href="/services">Services</a>
             <a href="/blog">Blog</a>
+            <a href="/study">Study Hub</a>
             <a href="/partners/one-accounts">Partner</a>
-            <a href="/#contact" className="btn btn-dark">Book a consultation</a>
+            <a href="/#contact" className="btn btn-dark">Get a quote</a>
           </nav>
         </div>
       </header>
@@ -33,11 +34,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div className="footer-top">
           <Brand variant="dark" />
           <nav className="footer-links" aria-label="Footer">
-            <a href="/#services">Services</a>
-            <a href="/study">Study Hub</a>
+            {SERVICES.map((s) => (
+              <a key={s.slug} href={`/services/${s.slug}`}>{s.name}</a>
+            ))}
             <a href="/blog">Blog</a>
+            <a href="/study">Study Hub</a>
             <a href="/partners/one-accounts">Partner</a>
-            <a href="/#process">Process</a>
             <a href="/#contact">Contact</a>
           </nav>
         </div>
@@ -47,7 +49,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             {settings.phone && <span className="mono">{settings.phone}</span>}
           </div>
           <span>
-            We provide bookkeeping, spreadsheet, data and tutoring support. We do not provide licensed tax, audit or legal services.
+            We provide bookkeeping, data entry, accounting software and tutoring support. We do not provide licensed tax, audit or legal services.
           </span>
         </div>
       </div>

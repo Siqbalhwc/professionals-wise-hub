@@ -38,6 +38,13 @@ Run `database/migrations/002_content.sql` in the Supabase SQL Editor (once). It 
 
 For "Forgot password" emails, open Supabase, Authentication, URL Configuration and add your site address followed by `/admin/reset` (for example `https://professionals-wise-hub.vercel.app/admin/reset`) to the Redirect URLs.
 
+## What is built (focus update)
+- The site now leads with four services: data entry, bookkeeping cleanup and fixes, monthly bookkeeping (full or partial) and accounting software setup. Each has its own page at `/services/<name>` with FAQs and search-engine data.
+- Software strip: QuickBooks Online, Xero, Odoo, Sage, Zoho Books, OneAccounts and Excel.
+- "Who we help" section and a "Get a quote" form that records country, service and software.
+- Service wording lives in `frontend/lib/services.ts`. Edit it there.
+- The Study Hub and tutoring stay on the site, lower on the home page.
+
 ## What comes next
 - Per-article images inside text through the media library, and article categories pages
 - Payment for paid resources, email notifications for new enquiries, Cloudflare Turnstile spam protection

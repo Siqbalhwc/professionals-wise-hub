@@ -283,3 +283,25 @@ img, svg { max-width: 100%; }
 .chk.ok { color: var(--teal-dark); }
 .chk.warn { color: #7a5300; }
 .chk span:first-child { font-weight: 800; width: 14px; text-align: center; }
+
+/* ---- Focus update: services, software, FAQ ---- */
+.software { background: #fff; border-block: 1px solid var(--line); }
+.software-inner { padding-block: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.software-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { border: 1px solid var(--line); background: var(--mist); border-radius: 8px; padding: 6px 14px; font-weight: 600; font-size: 15px; }
+.sw-link { color: var(--teal-dark); text-decoration: none; border-color: var(--teal); }
+.sw-link:hover { background: var(--mint); color: var(--teal-dark); }
+.service-card { text-decoration: none; color: var(--ink); }
+.service-card:hover { border-color: var(--teal); color: var(--ink); }
+.service-card .more { margin-top: auto; font-weight: 600; color: var(--teal-dark); }
+.card-h { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.2; }
+.tag-link { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 14px; font-size: 14px; text-decoration: none; color: var(--teal-dark); }
+.tag-link:hover { border-color: var(--teal); }
+.faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+.faq p { margin: 10px 0 0; color: var(--soft); max-width: 70ch; }
+.field-pair { display: flex; flex-wrap: wrap; gap: 18px; }
+.field-pair .field { flex: 1 1 180px; min-width: 0; }
+.hero h1 span { white-space: normal; }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }

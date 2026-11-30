@@ -3,42 +3,10 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { formatDate, getPosts, getResources } from "@/lib/content";
 import { kindLabel } from "@/components/ResourceCard";
 import { PARTNER } from "@/lib/partner";
+import { CLIENTS, SERVICES, SOFTWARE } from "@/lib/services";
 import { digitsOnly, getSettings } from "@/lib/settings";
 
 export const revalidate = 30;
-
-const SERVICES = [
-  {
-    title: "Bookkeeping",
-    text: "Transactions categorised, bank and card accounts reconciled, books ready for month-end.",
-    typical: "Three months of unreconciled statements.",
-    icon: <path d="M8 8h8M8 12h8M8 16h5M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />,
-  },
-  {
-    title: "Excel support and query fixes",
-    text: "Formulas, lookups, pivots and Power Query repaired and explained so they keep working.",
-    typical: "A lookup returning #N/A, or a pivot that will not refresh.",
-    icon: <path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M3 15h18M9 4v16M15 4v16" />,
-  },
-  {
-    title: "Power BI queries and reports",
-    text: "Data model, DAX and refresh problems traced to the cause and fixed.",
-    typical: "A measure that shows blanks, or a scheduled refresh that fails.",
-    icon: <path d="M5 20V11M12 20V4M19 20v-6" strokeWidth="2.4" />,
-  },
-  {
-    title: "Short-term financial data entry",
-    text: "Invoices, receipts and statements keyed in accurately for a fixed period or a one-off backlog.",
-    typical: "A month of invoices to enter before an audit.",
-    icon: <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />,
-  },
-  {
-    title: "Database issue fixes",
-    text: "SQL queries, duplicate or missing records and broken imports investigated and corrected.",
-    typical: "A report query that takes minutes or returns doubled rows.",
-    icon: <path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />,
-  },
-];
 
 const TOPICS = [
   "Financial accounting",
@@ -57,18 +25,32 @@ const LIBRARY_PLACEHOLDER = [
 ];
 
 const STEPS = [
-  ["Send the problem", "Describe it by form or phone. Attach a sample file with sensitive details removed."],
-  ["Agree the scope", "You receive a clear scope, timeline and price before any work begins."],
-  ["Work and handover", "The fix is delivered with notes on what changed and why."],
-  ["Follow-up", "Questions after delivery are answered, so the fix keeps working."],
+  ["Tell us what you need", "Describe the work, your software and your deadline using the form. No passwords or account numbers."],
+  ["Agree the scope and quote", "You receive a clear scope, timeline and price before any work begins."],
+  ["We do the work", "Done remotely in your software or in a file you can import, with every unclear item listed for you."],
+  ["Handover and follow-up", "You get the result with notes on what was done, and your questions answered afterwards."],
 ];
 
-function Icon({ children }: { children: React.ReactNode }) {
+function Icon({ path }: { path: string }) {
   return (
     <div className="icon">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B6E75" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {children}
+        <path d={path} />
       </svg>
+    </div>
+  );
+}
+
+function SoftwareList() {
+  return (
+    <div className="software-list">
+      {SOFTWARE.map((sw) =>
+        sw.href ? (
+          <a key={sw.name} className="sw sw-link" href={sw.href}>{sw.name}</a>
+        ) : (
+          <span key={sw.name} className="sw">{sw.name}</span>
+        ),
+      )}
     </div>
   );
 }
@@ -89,11 +71,12 @@ export default async function Home() {
     "@type": "ProfessionalService",
     name: "Professionals Wise Hub",
     description:
-      "Remote bookkeeping, Excel, Power BI and database support for businesses, plus tutoring for university students.",
+      "Remote data entry, bookkeeping cleanup, monthly bookkeeping and accounting software setup for businesses in Canada, the USA and Europe.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://professionalswisehub.com",
     telephone: s.phone || undefined,
     email: s.email || undefined,
     areaServed: ["Canada", "United States", "Europe"],
+    knowsAbout: SERVICES.map((x) => x.name).concat(SOFTWARE.map((x) => x.name)),
     sameAs: socials.map(([, url]) => url),
   };
 
@@ -106,15 +89,15 @@ export default async function Home() {
         <section className="hero">
           <div className="wrap">
             <div className="hero-copy">
-              <span className="eyebrow">Accounting support · Data fixes · University tutoring</span>
-              <h1>Clean books. <span>Clear data.</span> Confident students.</h1>
+              <span className="eyebrow">Remote accounting support · Canada · USA · Europe</span>
+              <h1>Clean books, <span>done for you.</span></h1>
               <p>
-                Remote bookkeeping, Excel, Power BI and database support for businesses in Canada, the USA and Europe,
-                plus one-to-one tutoring and study material for university students in Canada and the USA.
+                Data entry, bookkeeping cleanup, monthly bookkeeping and accounting software setup for small businesses,
+                online sellers and accounting firms. Take the full service or only the part you need.
               </p>
               <div className="actions">
-                <a href="#contact" className="btn btn-dark">Book a consultation</a>
-                <a href="/study" className="btn btn-line">Explore the Study Hub</a>
+                <a href="#contact" className="btn btn-dark">Get a quote</a>
+                <a href="/services" className="btn btn-line">See our services</a>
               </div>
               <div className="chips">
                 <span className="chip-label">Remote support for</span>
@@ -135,9 +118,54 @@ export default async function Home() {
                 <div className="lrow total"><span>Totals</span><span className="n">5,120.00</span><span className="n">5,120.00</span></div>
               </div>
               <div className="note">
-                <b>Study note</b>
-                <span>Assets and expenses increase with a debit. Liabilities, equity and revenue increase with a credit.</span>
+                <b>Every entry balances</b>
+                <span>Each transaction we record has a debit and a credit of equal value, and every correction is listed for you.</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="software">
+          <div className="wrap software-inner">
+            <span className="chip-label">Software we work in</span>
+            <SoftwareList />
+          </div>
+        </section>
+
+        <section id="services">
+          <div className="wrap section stack" style={{ gap: 40 }}>
+            <div className="stack" style={{ maxWidth: 720 }}>
+              <span className="eyebrow">Services</span>
+              <h2 className="h2">Four ways we help with your books</h2>
+              <p className="lead">Choose one, combine them, or buy only a part. Every job starts with a clear scope and quote.</p>
+            </div>
+            <div className="grid-cards grid-4">
+              {SERVICES.map((svc) => (
+                <a className="card service-card" href={`/services/${svc.slug}`} key={svc.slug}>
+                  <Icon path={svc.icon} />
+                  <h3>{svc.name}</h3>
+                  <p>{svc.summary}</p>
+                  <span className="more">Learn more</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="desks">
+          <div className="wrap section stack" style={{ gap: 40 }}>
+            <div className="stack" style={{ maxWidth: 720 }}>
+              <span className="eyebrow">Who we help</span>
+              <h2 className="h2">Built for businesses that need reliable hands</h2>
+            </div>
+            <div className="grid-cards grid-4">
+              {CLIENTS.map((c) => (
+                <article className="card" key={c.title}>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                  <a href={`/services/${c.service}`} style={{ fontWeight: 600 }}>See the service</a>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -168,48 +196,20 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="desks">
-          <div className="wrap section stack" style={{ gap: 40 }}>
-            <h2 className="h2" style={{ maxWidth: 720 }}>Two desks, one hub</h2>
-            <div className="row" style={{ gap: 24 }}>
-              <div className="desk desk-biz">
-                <span className="eyebrow">For businesses</span>
-                <h3>Bookkeeping, spreadsheets, reports and databases, fixed remotely</h3>
-                <p>For owners, finance teams and freelancers in Canada, the USA and Europe who need a problem solved or a backlog cleared.</p>
-                <a href="#services">See business services</a>
-              </div>
-              <div className="desk desk-stu">
-                <span className="eyebrow">For students</span>
-                <h3>Tutoring and study material for university students</h3>
-                <p>For students living and studying in Canada and the USA who want a teacher to explain the course, and notes to revise from.</p>
-                <a href="/study">Open the Study Hub</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="services">
+        <section id="process" className="process">
           <div className="wrap section stack" style={{ gap: 40 }}>
             <div className="stack" style={{ maxWidth: 720 }}>
-              <span className="eyebrow">Business services</span>
-              <h2 className="h2">Send the problem as it is</h2>
-              <p className="lead">We scope it, fix it and hand it back with notes on what changed.</p>
+              <span className="eyebrow">How it works</span>
+              <h2 className="h2">Four steps from request to handover</h2>
             </div>
-            <div className="row">
-              {SERVICES.map((svc) => (
-                <article className="card" key={svc.title}>
-                  <Icon>{svc.icon}</Icon>
-                  <h3>{svc.title}</h3>
-                  <p>{svc.text}</p>
-                  <p className="typical"><b>Typical request</b><br />{svc.typical}</p>
-                </article>
+            <div className="row" style={{ gap: 24 }}>
+              {STEPS.map(([title, text], i) => (
+                <div className="step" key={title}>
+                  <b>STEP {i + 1}</b>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
               ))}
-              <article className="card card-help">
-                <Icon><path d="M4 5h16v11H10l-6 4z" /></Icon>
-                <h3>Something else?</h3>
-                <p>If it involves financial data and a deadline, describe it and we will tell you whether we can help.</p>
-                <a href="#contact">Describe your problem</a>
-              </article>
             </div>
           </div>
         </section>
@@ -218,8 +218,8 @@ export default async function Home() {
           <div className="wrap">
             <div className="study-copy">
               <span className="eyebrow">Study Hub</span>
-              <h2 className="h2">Tutoring and study material for university students in Canada and the USA</h2>
-              <p className="lead">One-to-one tutoring in your university courses, plus notes, worked examples and videos to study at your own pace.</p>
+              <h2 className="h2">Also: tutoring for university students in Canada and the USA</h2>
+              <p className="lead">One-to-one tutoring in accounting, Excel and data courses, plus free notes, worked examples and videos.</p>
               <div className="tags">{TOPICS.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
               <div className="actions">
                 <a href="#contact" className="btn btn-gold">Ask about tutoring</a>
@@ -272,30 +272,14 @@ export default async function Home() {
           </section>
         )}
 
-        <section id="process" className="process">
-          <div className="wrap section stack" style={{ gap: 40 }}>
-            <div className="stack" style={{ maxWidth: 720 }}>
-              <span className="eyebrow">How an engagement works</span>
-              <h2 className="h2">Four steps from problem to handover</h2>
-            </div>
-            <div className="row" style={{ gap: 24 }}>
-              {STEPS.map(([title, text], i) => (
-                <div className="step" key={title}>
-                  <b>STEP {i + 1}</b>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="contact">
           <div className="wrap section contact-wrap">
             <div className="contact-info">
-              <span className="eyebrow">Contact</span>
-              <h2 className="h2">Tell us what needs fixing</h2>
-              <p className="lead" style={{ maxWidth: 480 }}>Business problem or course question, send the details and we will reply with the next step.</p>
+              <span className="eyebrow">Get a quote</span>
+              <h2 className="h2">Tell us what needs doing</h2>
+              <p className="lead" style={{ maxWidth: 480 }}>
+                Describe the work, your software and your deadline. We reply with the next step and a quote.
+              </p>
               <div className="info-list">
                 {s.phone && (
                   <div className="info-row"><span>Phone</span>{phoneHref ? <a className="val mono" href={phoneHref}>{s.phone}</a> : <span className="mono">{s.phone}</span>}</div>
