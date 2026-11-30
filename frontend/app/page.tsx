@@ -1,8 +1,11 @@
-import { Brand } from "@/components/Logo";
 import ContactForm from "@/components/ContactForm";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { formatDate, getPosts, getResources } from "@/lib/content";
+import { kindLabel } from "@/components/ResourceCard";
+import { PARTNER } from "@/lib/partner";
 import { digitsOnly, getSettings } from "@/lib/settings";
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 const SERVICES = [
   {
@@ -46,7 +49,7 @@ const TOPICS = [
   "Databases and SQL",
 ];
 
-const LIBRARY = [
+const LIBRARY_PLACEHOLDER = [
   ["Article", "How to read a trial balance"],
   ["PDF notes", "Debits and credits on one page"],
   ["Video", "Pivot tables from scratch"],
@@ -71,7 +74,7 @@ function Icon({ children }: { children: React.ReactNode }) {
 }
 
 export default async function Home() {
-  const s = await getSettings();
+  const [s, resources, posts] = await Promise.all([getSettings(), getResources(4), getPosts(3)]);
   const phoneHref = digitsOnly(s.phone) ? `tel:+${digitsOnly(s.phone)}` : undefined;
   const waHref = digitsOnly(s.whatsapp) ? `https://wa.me/${digitsOnly(s.whatsapp)}` : undefined;
   const socials = [
@@ -97,25 +100,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <div className="topbar">
-        <div className="wrap">
-          <span>Serving Canada, the United States and Europe, remotely</span>
-          {s.phone && <span className="mono">{s.phone}</span>}
-        </div>
-      </div>
-
-      <header className="header">
-        <div className="wrap">
-          <Brand />
-          <nav className="nav" aria-label="Main">
-            <a href="#services">Services</a>
-            <a href="#study">Study Hub</a>
-            <a href="#process">Process</a>
-            <a href="#contact" className="btn btn-dark">Book a consultation</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader settings={s} />
 
       <main>
         <section className="hero">
@@ -129,7 +114,7 @@ export default async function Home() {
               </p>
               <div className="actions">
                 <a href="#contact" className="btn btn-dark">Book a consultation</a>
-                <a href="#study" className="btn btn-line">Explore the Study Hub</a>
+                <a href="/study" className="btn btn-line">Explore the Study Hub</a>
               </div>
               <div className="chips">
                 <span className="chip-label">Remote support for</span>
@@ -157,6 +142,32 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="partner" aria-labelledby="partner-title">
+          <div className="wrap">
+            <div className="partner-card">
+              <div className="partner-copy">
+                <span className="eyebrow">Our partner</span>
+                <h2 id="partner-title">{PARTNER.name}</h2>
+                <p>
+                  Cloud accounting software for NGOs, property managers and trading companies, from our partner.
+                  Look at the core features and choose the module that fits your organisation.
+                </p>
+                <div className="chips">
+                  <span className="chip">NGO accounting</span>
+                  <span className="chip">Property management</span>
+                  <span className="chip">Trading ERP</span>
+                </div>
+              </div>
+              <div className="partner-actions">
+                <a href={PARTNER.pagePath} className="btn btn-dark">See core features</a>
+                <a href={PARTNER.site} className="btn btn-line" target="_blank" rel="noopener noreferrer">
+                  Visit oneaccountsbysiqbal.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="desks">
           <div className="wrap section stack" style={{ gap: 40 }}>
             <h2 className="h2" style={{ maxWidth: 720 }}>Two desks, one hub</h2>
@@ -171,7 +182,7 @@ export default async function Home() {
                 <span className="eyebrow">For students</span>
                 <h3>Tutoring and study material for university students</h3>
                 <p>For students living and studying in Canada and the USA who want a teacher to explain the course, and notes to revise from.</p>
-                <a href="#study">Open the Study Hub</a>
+                <a href="/study">Open the Study Hub</a>
               </div>
             </div>
           </div>
@@ -210,19 +221,56 @@ export default async function Home() {
               <h2 className="h2">Tutoring and study material for university students in Canada and the USA</h2>
               <p className="lead">One-to-one tutoring in your university courses, plus notes, worked examples and videos to study at your own pace.</p>
               <div className="tags">{TOPICS.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-              <div><a href="#contact" className="btn btn-gold">Ask about tutoring</a></div>
+              <div className="actions">
+                <a href="#contact" className="btn btn-gold">Ask about tutoring</a>
+                <a href="/study" className="btn btn-ghost">Browse the study library</a>
+              </div>
             </div>
             <div className="library">
               <div className="library-head">Study library</div>
-              {LIBRARY.map(([kind, title]) => (
-                <div className="lib-item" key={title}>
-                  <div><small>{kind}</small><span style={{ fontWeight: 600 }}>{title}</span></div>
-                  <span className="soon">Coming soon</span>
-                </div>
-              ))}
+              {resources.length > 0
+                ? resources.map((r) => (
+                    <a className="lib-item lib-link" href="/study" key={r.id}>
+                      <div><small>{kindLabel(r.kind)}</small><span style={{ fontWeight: 600 }}>{r.title}</span></div>
+                      <span className="soon">Open</span>
+                    </a>
+                  ))
+                : LIBRARY_PLACEHOLDER.map(([kind, title]) => (
+                    <div className="lib-item" key={title}>
+                      <div><small>{kind}</small><span style={{ fontWeight: 600 }}>{title}</span></div>
+                      <span className="soon">Coming soon</span>
+                    </div>
+                  ))}
             </div>
           </div>
         </section>
+
+        {posts.length > 0 && (
+          <section>
+            <div className="wrap section stack" style={{ gap: 32 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "end", gap: 12 }}>
+                <div className="stack" style={{ maxWidth: 640 }}>
+                  <span className="eyebrow">From the blog</span>
+                  <h2 className="h2">Latest guides</h2>
+                </div>
+                <a href="/blog" className="btn btn-line">All articles</a>
+              </div>
+              <div className="grid-cards">
+                {posts.map((p) => (
+                  <a className="post-card" href={`/blog/${p.slug}`} key={p.id}>
+                    {p.cover_url && <img src={p.cover_url} alt="" loading="lazy" />}
+                    <div className="post-body">
+                      <span className="kind">{p.category || "Article"}</span>
+                      <h3>{p.title}</h3>
+                      {p.excerpt && <p>{p.excerpt}</p>}
+                      <span className="date">{formatDate(p.published_at)}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="process" className="process">
           <div className="wrap section stack" style={{ gap: 40 }}>
@@ -279,28 +327,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap">
-          <div className="footer-top">
-            <Brand variant="dark" />
-            <nav className="footer-links" aria-label="Footer">
-              <a href="#services">Services</a>
-              <a href="#study">Study Hub</a>
-              <a href="#process">Process</a>
-              <a href="#contact">Contact</a>
-            </nav>
-          </div>
-          <div className="footer-bottom">
-            <div className="line">
-              <span>© {new Date().getFullYear()} Professionals Wise Hub. Expertise. Solutions. Knowledge.</span>
-              {s.phone && <span className="mono">{s.phone}</span>}
-            </div>
-            <span>
-              We provide bookkeeping, spreadsheet, data and tutoring support. We do not provide licensed tax, audit or legal services.
-            </span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter settings={s} />
     </>
   );
 }

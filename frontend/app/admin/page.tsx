@@ -4,6 +4,8 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { DEFAULT_SETTINGS, SETTING_KEYS, type SiteSettings } from "@/lib/settings";
+import PostsAdmin from "@/components/admin/PostsAdmin";
+import ResourcesAdmin from "@/components/admin/ResourcesAdmin";
 
 type Inquiry = {
   id: string;
@@ -74,13 +76,27 @@ export default function AdminPage() {
 
 function Login() {
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+
+  async function forgot() {
+    const email = (document.getElementById("a-email") as HTMLInputElement | null)?.value.trim();
+    setInfo("");
+    if (!email) return setError("Type your email above first, then click Forgot password.");
+    setError("");
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/admin/reset`,
+    });
+    if (error) setError("Could not send the reset email. Please try again in a few minutes.");
+    else setInfo("If that email belongs to the admin, a reset link is on its way. Check your inbox and spam folder.");
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     setBusy(true);
     setError("");
+    setInfo("");
     const { error } = await supabase.auth.signInWithPassword({
       email: String(data.get("email") || ""),
       password: String(data.get("password") || ""),
@@ -105,14 +121,16 @@ function Login() {
         <button className="btn btn-dark" type="submit" disabled={busy}>
           {busy ? "Signing in..." : "Sign in"}
         </button>
+        <button className="linklike" type="button" onClick={forgot}>Forgot password?</button>
         {error && <div className="msg-err" role="alert">{error}</div>}
+        {info && <div className="msg-ok" role="status">{info}</div>}
       </form>
     </main>
   );
 }
 
 function Dashboard({ session }: { session: Session }) {
-  const [tab, setTab] = useState<"contact" | "enquiries">("contact");
+  const [tab, setTab] = useState<"contact" | "posts" | "resources" | "enquiries">("posts");
 
   return (
     <>
@@ -130,6 +148,12 @@ function Dashboard({ session }: { session: Session }) {
       </div>
       <main className="wrap admin-main">
         <div className="tabs" role="tablist">
+          <button className="tab" role="tab" aria-selected={tab === "posts"} onClick={() => setTab("posts")}>
+            Blog posts
+          </button>
+          <button className="tab" role="tab" aria-selected={tab === "resources"} onClick={() => setTab("resources")}>
+            Study resources
+          </button>
           <button className="tab" role="tab" aria-selected={tab === "contact"} onClick={() => setTab("contact")}>
             Contact and social
           </button>
@@ -137,7 +161,10 @@ function Dashboard({ session }: { session: Session }) {
             Enquiries
           </button>
         </div>
-        {tab === "contact" ? <ContactSettings /> : <Enquiries />}
+        {tab === "posts" && <PostsAdmin />}
+        {tab === "resources" && <ResourcesAdmin />}
+        {tab === "contact" && <ContactSettings />}
+        {tab === "enquiries" && <Enquiries />}
       </main>
     </>
   );

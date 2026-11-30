@@ -26,10 +26,21 @@ Tagline: **Expertise. Solutions. Knowledge.**
 - Database: tables and security rules in `database/migrations/001_initial_schema.sql`
 - FastAPI: `/health`, `/settings`, `/inquiries`
 
+## What is built (phase 2)
+- Admin **Blog posts**: paste an article, click "Analyse my text and suggest SEO" and it fills in keywords, SEO title, meta description, summary and web address, with a checklist and a Preview. Save as draft or publish.
+- Admin **Study resources**: add PDFs, images, videos (upload or YouTube link), pasted notes and links. Files go to Supabase Storage (50 MB per file on the free plan).
+- Public pages: `/blog`, `/blog/<slug>`, `/study`, and the partner page `/partners/one-accounts`. The sitemap lists every published article.
+- Front-page partner band for OneAccounts by Siqbal. Partner details are in `frontend/lib/partner.ts`.
+- Admin "Forgot password" and `/admin/reset`.
+
+## Updating the database for phase 2
+Run `database/migrations/002_content.sql` in the Supabase SQL Editor (once). It also contains the permission lines that fixed the "Could not save" problem.
+
+For "Forgot password" emails, open Supabase, Authentication, URL Configuration and add your site address followed by `/admin/reset` (for example `https://professionals-wise-hub.vercel.app/admin/reset`) to the Redirect URLs.
+
 ## What comes next
-- Admin blog editor with an SEO assistant (suggested keywords, SEO title and description from pasted text)
-- Uploads for PDF, text, pictures and video, and a public Study Hub library
-- Per-page SEO, article pages and a blog list
+- Per-article images inside text through the media library, and article categories pages
+- Payment for paid resources, email notifications for new enquiries, Cloudflare Turnstile spam protection
 
 ## Project layout
 - `frontend/` Next.js website and admin portal
