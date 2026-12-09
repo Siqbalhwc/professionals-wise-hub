@@ -342,3 +342,22 @@ main.wrap { width: 100%; }
 .footer-about { max-width: 420px; color: var(--on-deep); }
 .last-reviewed { font-size: 14px; color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- Responsive polish ---- */
+.menu-btn { display: none; font: inherit; font-weight: 600; background: var(--deep); color: #fff; border: 0; border-radius: 10px; padding: 12px 20px; min-height: 44px; cursor: pointer; }
+@media (max-width: 900px) {
+  .header .wrap { flex-wrap: wrap; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 8px; }
+  .nav.open { display: flex; }
+  .nav a:not(.btn), .nav .dd-top { padding: 14px 4px; border-bottom: 1px solid var(--line); display: block; }
+  .nav .dd-top::after { content: ""; }
+  .nav .dd-menu { display: none !important; }
+  .nav .btn { margin-top: 12px; text-align: center; justify-content: center; }
+  .footer-cols a, .footer-links a { padding: 10px 0; }
+  .section { padding-block: 56px; }
+  .table-wrap table { min-width: 640px; }
+}
+/* Large screens: scale the whole page up so text and cards do not look small in a narrow centre column. */
+@media (min-width: 1600px) { body { zoom: 1.15; } }
+@media (min-width: 2200px) { body { zoom: 1.4; } }

@@ -1,4 +1,5 @@
 import { Brand } from "./Logo";
+import NavMenu from "./NavMenu";
 import type { SiteSettings } from "@/lib/settings";
 import { REGIONS, STUDENT_SERVICES, SUBJECTS, UNIVERSITIES } from "@/lib/study";
 
@@ -18,7 +19,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
       <header className="header">
         <div className="wrap">
           <Brand />
-          <nav className="nav" aria-label="Main">
+          <NavMenu>
             <a href="/">Home</a>
             <div className="dd">
               <a href="/services" className="dd-top">Services</a>
@@ -51,7 +52,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
               </div>
             </div>
             <a href="/#contact" className="btn btn-dark">Free quote</a>
-          </nav>
+          </NavMenu>
         </div>
       </header>
     </>
