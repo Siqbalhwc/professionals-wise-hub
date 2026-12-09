@@ -1,6 +1,10 @@
 import { Brand } from "./Logo";
 import type { SiteSettings } from "@/lib/settings";
-import { REGIONS, STUDENT_SERVICES, SUBJECTS } from "@/lib/study";
+import { REGIONS, STUDENT_SERVICES, SUBJECTS, UNIVERSITIES } from "@/lib/study";
+
+function hostLabel(u: string) {
+  try { return new URL(u).hostname.replace("www.", "").split(".")[0]; } catch { return "Link"; }
+}
 
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
   return (
@@ -15,12 +19,37 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         <div className="wrap">
           <Brand />
           <nav className="nav" aria-label="Main">
-            <a href="/services">Services</a>
-            <a href="/subjects">Subjects</a>
-            <a href="/universities">Universities</a>
-            <a href="/study">Study Hub</a>
-            <a href="/blog">Blog</a>
-            <a href="/business">For business</a>
+            <a href="/">Home</a>
+            <div className="dd">
+              <a href="/services" className="dd-top">Services</a>
+              <div className="dd-menu">
+                {STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}
+                <a href="/services" className="dd-all">View all services</a>
+              </div>
+            </div>
+            <div className="dd">
+              <a href="/subjects" className="dd-top">Subjects</a>
+              <div className="dd-menu">
+                {SUBJECTS.map((x) => <a key={x.slug} href={`/subjects/${x.slug}`}>{x.name}</a>)}
+              </div>
+            </div>
+            <div className="dd">
+              <a href="/universities" className="dd-top">Universities</a>
+              <div className="dd-menu">
+                {UNIVERSITIES.map((x) => <a key={x.slug} href={`/universities/${x.slug}`}>{x.name}</a>)}
+                <a href="/universities" className="dd-all">View all universities</a>
+              </div>
+            </div>
+            <div className="dd">
+              <a href="/blog" className="dd-top">Blog</a>
+              <div className="dd-menu"><a href="/blog">All articles</a><a href="/study">Study Hub</a></div>
+            </div>
+            <div className="dd">
+              <a href="/academic-integrity" className="dd-top">Support</a>
+              <div className="dd-menu">
+                <a href="/#faq">FAQs</a><a href="/academic-integrity">Academic integrity</a><a href="/business">For business</a><a href="/#contact">Contact us</a>
+              </div>
+            </div>
             <a href="/#contact" className="btn btn-dark">Free quote</a>
           </nav>
         </div>
@@ -35,12 +64,16 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="wrap">
         <div className="footer-top">
           <Brand variant="dark" />
+          <span className="footer-about">Independent tutoring, assignment guidance and consultation for students in Canada, the USA and Europe.</span>
+          <div className="footer-links">
+            {[settings.linkedin, settings.instagram, settings.facebook, settings.youtube].filter((u) => u.trim() !== "").map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{hostLabel(u)}</a>)}
+          </div>
         </div>
         <div className="footer-cols">
-          <nav aria-label="Student services"><b>Student services</b>{STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}</nav>
-          <nav aria-label="Subjects"><b>Subjects</b>{SUBJECTS.map((x) => <a key={x.slug} href={`/subjects/${x.slug}`}>{x.name}</a>)}</nav>
-          <nav aria-label="Countries"><b>Study help in</b>{REGIONS.map((x) => <a key={x.slug} href={`/study-help/${x.slug}`}>{x.name}</a>)}</nav>
-          <nav aria-label="More"><b>More</b><a href="/universities">Universities</a><a href="/study">Study Hub</a><a href="/blog">Blog</a><a href="/business">For business</a><a href="/academic-integrity">Academic integrity</a><a href="/#contact">Contact</a></nav>
+          <nav aria-label="Popular subjects"><b>Popular subjects</b>{SUBJECTS.map((x) => <a key={x.slug} href={`/subjects/${x.slug}`}>{x.name}</a>)}</nav>
+          <nav aria-label="Universities"><b>Universities</b>{UNIVERSITIES.slice(0, 6).map((x) => <a key={x.slug} href={`/universities/${x.slug}`}>{x.short}</a>)}<a href="/universities">All universities</a></nav>
+          <nav aria-label="Student services"><b>Services</b>{STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}</nav>
+          <nav aria-label="Study help and company"><b>Study help in</b>{REGIONS.map((x) => <a key={x.slug} href={`/study-help/${x.slug}`}>{x.name}</a>)}<a href="/study">Study Hub</a><a href="/blog">Blog</a><a href="/business">For business</a><a href="/academic-integrity">Academic integrity</a></nav>
         </div>
         <div className="footer-bottom">
           <div className="line">

@@ -160,9 +160,54 @@ export const REGIONS: Region[] = [
 
 export const HOME_FAQS: Faq[] = [
   INTEGRITY_FAQ,
-  { q: "What help can I get with an assignment?", a: "We explain the question and marking guide, teach the method with similar examples, help you plan, and give feedback on your own draft." },
+  { q: "What help can I get with an assignment?", a: "We explain the question and marking guide, teach the method with similar examples, help you plan and structure, and give feedback on your own draft." },
   { q: "How much does it cost?", a: "Each request gets a free quote based on the subject, level, amount of material and deadline. You see the price before any session starts." },
   { q: "Which subjects do you cover?", a: "Accounting, finance, statistics, economics, business and management, and Excel, Power BI and SQL." },
+  { q: "Which universities do you support?", a: "We support courses at Canadian and US universities, for example the University of Toronto, McGill, Waterloo, York, UBC Okanagan, NYU, UC Berkeley, UT Austin and MIT. If your university is not listed, send the course outline and we will say whether we can help." },
   { q: "Are you connected to my university?", a: "No. We are an independent service and are not affiliated with or endorsed by any university." },
   COUNTRY_FAQ,
+  { q: "Do you need my student login or password?", a: "Never. Do not share passwords with anyone. We only need the task instructions, the marking guide and your deadline." },
+  { q: "My deadline is very close. Can you still help?", a: "Send the details and the deadline. We will say honestly what can be covered in the time you have before you decide." },
+  { q: "Can you help with Excel, Power BI or SQL projects?", a: "Yes. We teach you how to build the model, dashboard or query, and help you fix your own file. You build and submit it." },
+  { q: "Can you help with a thesis or dissertation?", a: "We coach topic selection, structure, sources, analysis and referencing. The writing and ideas stay yours." },
+  { q: "How do sessions work?", a: "Sessions are online, one-to-one. We agree the time in your time zone and the topics before we start." },
+  { q: "How do I get started?", a: "Use the free quote form. Send your course code, task and deadline, and we reply with the next step and a price." },
+];
+
+export const BENEFITS = [
+  { title: "One-to-one online sessions", text: "Live explanations that follow your course outline.", cta: "Book a session", href: "/#contact" },
+  { title: "Worked examples", text: "Similar problems solved step by step so you can solve your own.", cta: "See services", href: "/services" },
+  { title: "Price before you pay", text: "A free quote for every request, based on level and deadline.", cta: "See pricing", href: "/#pricing" },
+  { title: "Feedback on your draft", text: "Comments on the work you wrote: logic, method and clarity.", cta: "Assignment guidance", href: "/services/assignment-help" },
+  { title: "Six subject areas", text: "Accounting, finance, statistics, economics, business, and Excel, Power BI and SQL.", cta: "Browse subjects", href: "/subjects" },
+  { title: "Direct support", text: "Message us with your question and deadline.", cta: "Contact us", href: "/#contact" },
+];
+
+export const PRICING_ROWS = [
+  { level: "College and first-year courses", example: "Intro accounting, statistics, economics", help: "Concept lessons, practice questions, assignment guidance", basis: "Per session or weekly" },
+  { level: "Undergraduate, 200 to 300 level", example: "Managerial accounting, corporate finance", help: "Weekly tutoring, assignment and exam preparation", basis: "Weekly or per task" },
+  { level: "Upper-division business and analytics", example: "Financial modelling, data analysis, SQL", help: "Project guidance, software coaching, feedback", basis: "Per project or weekly" },
+  { level: "Graduate, MBA and thesis", example: "Research methods, dissertation chapters", help: "Structure, sources, analysis and referencing guidance", basis: "Per milestone" },
+  { level: "Single sessions and exam preparation", example: "Midterm or final revision", help: "Revision plan and practice sessions", basis: "Per session" },
+];
+
+export const TOOLS_TABLE = [
+  { tool: "Microsoft Excel", help: "Formulas, pivot tables, financial models, charts" },
+  { tool: "Power BI", help: "Data models, DAX measures, dashboards" },
+  { tool: "SQL", help: "Queries, joins, database design" },
+  { tool: "QuickBooks Online and Xero", help: "Bookkeeping practice for accounting courses" },
+  { tool: "Referencing styles", help: "APA, MLA, Chicago and Harvard" },
+];
+
+export const SAFE_STEPS = [
+  "Ask for a written quote that says exactly what the help includes.",
+  "Never share your student password or give anyone access to your account.",
+  "Choose a service that explains and coaches, so you can defend your own work.",
+  "Pay by a traceable method and keep your messages and receipts.",
+];
+
+export const CATCH_UP = [
+  { when: "First 24 hours", what: "Review the syllabus, list what is missing and rank topics by marks." },
+  { when: "Next 24 hours", what: "Short sessions on the highest-value topics with practice questions." },
+  { when: "Final 24 hours", what: "Draft review, feedback and a checklist before you submit your own work." },
 ];
