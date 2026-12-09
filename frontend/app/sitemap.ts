@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/content";
 import { SERVICES } from "@/lib/services";
+import { REGIONS, STUDENT_SERVICES, SUBJECTS, UNIVERSITIES } from "@/lib/study";
 
 export const revalidate = 300;
 
@@ -10,6 +11,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    ...[
+      "/subjects", "/universities", "/business", "/academic-integrity",
+      ...STUDENT_SERVICES.map((s) => `/services/${s.slug}`),
+      ...SUBJECTS.map((s) => `/subjects/${s.slug}`),
+      ...UNIVERSITIES.map((u) => `/universities/${u.slug}`),
+      ...REGIONS.map((r) => `/study-help/${r.slug}`),
+    ].map((path) => ({ url: `${base}${path}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...SERVICES.map((s) => ({
       url: `${base}/services/${s.slug}`,
       lastModified: new Date(),

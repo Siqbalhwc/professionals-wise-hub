@@ -4,15 +4,19 @@ import { FormEvent, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 const SERVICES = [
+  "Assignment guidance",
+  "Research paper or essay guidance",
+  "One-to-one tutoring",
+  "Exam preparation",
+  "Academic consultation",
+  "Excel, Power BI or SQL project guidance",
   "Accounting data entry",
   "Bookkeeping cleanup and accounting fixes",
   "Monthly bookkeeping",
   "Accounting software setup",
-  "Tutoring or study material",
   "Something else",
 ];
 const COUNTRIES = ["Canada", "United States", "Europe", "Other"];
-const SOFTWARE = ["QuickBooks Online", "Xero", "Odoo", "Sage", "Zoho Books", "OneAccounts", "Excel", "Other or not sure"];
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok" } | { kind: "error"; text: string };
 
@@ -28,14 +32,15 @@ export default function ContactForm() {
     if (String(data.get("website") || "").length > 0) return;
 
     const country = String(data.get("country") || "");
-    const software = String(data.get("software") || "");
+    const course = String(data.get("course") || "").trim();
+    const deadline = String(data.get("deadline") || "");
     const note = String(data.get("message") || "").trim();
 
     const payload = {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       topic: String(data.get("topic") || ""),
-      message: `Country: ${country}\nSoftware: ${software}\n\n${note}`.slice(0, 5000),
+      message: `Country: ${country}\nCourse or software: ${course}\nDeadline: ${deadline}\n\n${note}`.slice(0, 5000),
     };
     if (!payload.name || !payload.email || !note) {
       setStatus({ kind: "error", text: "Please fill in your name, email and a short description." });
@@ -94,22 +99,22 @@ export default function ContactForm() {
           </select>
         </div>
         <div className="field">
-          <label htmlFor="c-software">Accounting software</label>
-          <select id="c-software" name="software" defaultValue={SOFTWARE[0]}>
-            {SOFTWARE.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
+          <label htmlFor="c-deadline">Deadline (optional)</label>
+          <input id="c-deadline" name="deadline" type="date" />
         </div>
       </div>
       <div className="field">
-        <label htmlFor="c-msg">Describe the work</label>
+        <label htmlFor="c-course">University and course code, or software</label>
+        <input id="c-course" name="course" type="text" maxLength={150} placeholder="For example: McGill MGCR 211, or Xero" />
+      </div>
+      <div className="field">
+        <label htmlFor="c-msg">What do you need help with?</label>
         <textarea
           id="c-msg"
           name="message"
           rows={4}
           maxLength={4500}
-          placeholder="For example: 6 months of bank statements to reconcile in Xero, about 300 transactions a month."
+          placeholder="For example: I do not understand cash flow statements and my assignment is due next week."
           required
         />
       </div>
@@ -118,10 +123,10 @@ export default function ContactForm() {
         <input id="c-site" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <button className="btn btn-dark" type="submit" disabled={status.kind === "sending"}>
-        {status.kind === "sending" ? "Sending..." : "Get a quote"}
+        {status.kind === "sending" ? "Sending..." : "Get a free quote"}
       </button>
       <p className="hint" style={{ margin: 0 }}>
-        Please do not include passwords or full account numbers. We will ask for documents once we agree the scope.
+        Please do not include passwords or account numbers. We never need your student login.
       </p>
       {status.kind === "ok" && (
         <div className="msg-ok" role="status">
