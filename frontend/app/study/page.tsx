@@ -7,9 +7,9 @@ import { getSettings } from "@/lib/settings";
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  title: "Study Hub: Accounting, Excel and Data Study Material",
+  title: "Free Study Notes: Accounting, Statistics and Excel",
   description:
-    "Free study notes, worked examples, videos and PDFs for university students in Canada and the USA: financial accounting, managerial accounting, Excel, statistics, Power BI and SQL.",
+    "Free study notes, worked examples, videos and PDFs for university students in Canada, the USA and Europe: financial accounting, managerial accounting, Excel, statistics, Power BI and SQL.",
   alternates: { canonical: "/study" },
 };
 

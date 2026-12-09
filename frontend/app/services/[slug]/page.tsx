@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getSettings } from "@/lib/settings";
-import { SERVICES, SOFTWARE, getService } from "@/lib/services";
+import { SERVICES, SOFTWARE } from "@/lib/services";
+import { STUDENT_SERVICES } from "@/lib/study";
+
+const ALL = [...STUDENT_SERVICES, ...SERVICES];
+const getService = (slug: string) => ALL.find((s) => s.slug === slug);
+const isStudent = (slug: string) => STUDENT_SERVICES.some((s) => s.slug === slug);
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -10,7 +15,7 @@ export const dynamicParams = false;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return ALL.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -53,7 +58,8 @@ export default async function ServicePage({ params }: Props) {
       })),
     },
   ];
-  const others = SERVICES.filter((x) => x.slug !== s.slug);
+  const student = isStudent(s.slug);
+  const others = (student ? STUDENT_SERVICES : SERVICES).filter((x) => x.slug !== s.slug);
 
   return (
     <>
@@ -69,7 +75,7 @@ export default async function ServicePage({ params }: Props) {
             <h1 className="h2" style={{ maxWidth: 820 }}>{s.h1}</h1>
             <p className="lead" style={{ maxWidth: 700 }}>{s.intro}</p>
             <div className="actions">
-              <a className="btn btn-dark" href="/#contact">Get a quote</a>
+              <a className="btn btn-dark" href="/#contact">{student ? "Get a free quote" : "Get a quote"}</a>
               <a className="btn btn-line" href="/services">All services</a>
             </div>
           </div>
@@ -111,7 +117,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="software">
+        {!student && <section className="software">
           <div className="wrap software-inner">
             <span className="chip-label">Software we work in</span>
             <div className="software-list">
@@ -124,7 +130,7 @@ export default async function ServicePage({ params }: Props) {
               )}
             </div>
           </div>
-        </section>
+        </section>}
 
         <section>
           <div className="wrap section stack" style={{ gap: 28, maxWidth: 860 }}>
@@ -139,8 +145,8 @@ export default async function ServicePage({ params }: Props) {
             </div>
             <div className="cta-box">
               <h2>Tell us what you need</h2>
-              <p>Describe your books, your software and your deadline. We reply with the next step and a quote.</p>
-              <a className="btn btn-dark" href="/#contact">Get a quote</a>
+              <p>{student ? "Send your course code, task and deadline. We reply with the next step and a price." : "Describe your books, your software and your deadline. We reply with the next step and a quote."}</p>
+              <a className="btn btn-dark" href="/#contact">{student ? "Get a free quote" : "Get a quote"}</a>
             </div>
             <div className="stack" style={{ gap: 10 }}>
               <span className="chip-label">Other services</span>

@@ -6,32 +6,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://professionalswisehu
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Remote Bookkeeping, Data Entry & Accounting Fixes for Canada, USA & Europe | Professionals Wise Hub",
+    default: "Assignment Help & Online Tutoring | Professionals Wise Hub",
     template: "%s | Professionals Wise Hub",
   },
   description:
-    "Remote data entry, bookkeeping cleanup, monthly bookkeeping and accounting software setup for small businesses, online sellers and accounting firms in Canada, the USA and Europe. QuickBooks Online, Xero, Odoo, Sage and Zoho Books.",
-  keywords: [
-    "remote bookkeeping services",
-    "outsourced bookkeeping",
-    "accounting data entry services",
-    "bookkeeping cleanup",
-    "monthly bookkeeping service",
-    "QuickBooks Online bookkeeper",
-    "Xero bookkeeper",
-    "accounting software setup",
-    "bookkeeping for small business Canada",
-    "outsourced data entry for accountants",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: "Professionals Wise Hub",
-    title: "Professionals Wise Hub: Remote bookkeeping, data entry and accounting fixes",
-    description:
-      "Data entry, bookkeeping cleanup, monthly bookkeeping and accounting software setup for businesses in Canada, the USA and Europe.",
-    url: siteUrl,
-  },
-  alternates: { canonical: "/" },
+    "Online assignment help, research paper guidance, tutoring and academic consultation for university students in Canada, the USA and Europe.",
+  keywords: ["assignment help", "online tutoring", "research paper guidance", "academic consultation", "accounting assignment help", "assignment help Canada", "online tutor USA"],
+  openGraph: { type: "website", siteName: "Professionals Wise Hub" },
   robots: { index: true, follow: true },
 };
 

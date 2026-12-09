@@ -1,0 +1,168 @@
+/** All student-facing words live here. Edit them and the pages, menus and sitemap update by themselves. */
+import type { Service } from "./services";
+
+export type Faq = { q: string; a: string };
+
+export const INTEGRITY_FAQ: Faq = {
+  q: "Will you write my assignment or take my class or exam for me?",
+  a: "No. We explain, coach and give feedback, and you write and submit your own work. We do not log in to your student account, sit tests or quizzes, or write work for you to hand in. This protects your grade record and your place at university.",
+};
+
+const COUNTRY_FAQ: Faq = {
+  q: "Do you help students in Canada, the USA and Europe?",
+  a: "Yes. Sessions are online, so you can join from any of these places. Tell us your time zone and we will agree a time that suits you.",
+};
+
+const step = (title: string, text: string) => ({ title, text });
+
+const STEPS = [
+  step("Send your course details", "Share the course code, the task instructions, the marking guide and your deadline."),
+  step("Get a free quote", "We tell you how we can help, how long it takes and the price, before you pay anything."),
+  step("Work with your guide", "Meet online. We explain the ideas with similar examples while you do your own work."),
+  step("Review and improve", "Get feedback on your draft so you know what to strengthen before you submit."),
+];
+
+export const STUDENT_SERVICES: Service[] = [
+  {
+    slug: "assignment-help",
+    name: "Assignment guidance",
+    summary: "Understand the question, plan your answer and get feedback on your own draft.",
+    h1: "Online assignment help and guidance for university students",
+    metaTitle: "Assignment Help Online: Canada, USA & Europe | Wise Hub",
+    metaDescription: "Online assignment help that teaches you how to solve it: question breakdown, worked examples and draft feedback for university students. Free quote.",
+    keywords: ["assignment help", "online assignment help", "assignment help Canada", "accounting assignment help", "university assignment guidance"],
+    icon: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+    intro: "Stuck on what the question is asking, or how to start? We break the task into steps, teach the method with a similar example and give feedback on the work you write.",
+    includes: ["Breaking down the question and marking guide", "A plan and timeline up to your deadline", "Worked examples that are similar to, not the same as, your task", "Feedback on your draft: logic, method and presentation", "Help with referencing style"],
+    forWho: ["Undergraduate and college students", "Graduate business and accounting students", "International students new to the marking style"],
+    steps: STEPS,
+    receive: ["A clear plan for the task", "Written or on-screen explanations you can revise from", "Comments on your own draft"],
+    faqs: [INTEGRITY_FAQ, { q: "My deadline is close. Can you still help?", a: "Send the details and deadline. We will say honestly what can be covered in the time before you decide." }, COUNTRY_FAQ],
+  },
+  {
+    slug: "research-paper-guidance",
+    name: "Research paper and essay guidance",
+    summary: "Topic, structure, sources, analysis and referencing for papers, essays and theses.",
+    h1: "Research paper, essay and thesis guidance",
+    metaTitle: "Research Paper & Thesis Guidance Online | Wise Hub",
+    metaDescription: "Guidance for research papers, essays and theses: topic selection, structure, literature search, data analysis and referencing. You write, we coach.",
+    keywords: ["research paper help", "thesis guidance", "essay guidance", "dissertation consultation", "APA referencing help"],
+    icon: "M6 3h9l5 5v13H6zM15 3v5h5M9 13h8M9 17h6",
+    intro: "A strong paper starts with a focused question and a clear structure. We coach you from topic to final proofread while the ideas and writing stay yours.",
+    includes: ["Narrowing your topic and research question", "Outline and chapter structure", "How to search for and judge sources", "Choosing and reading statistical analysis", "APA, MLA, Chicago and Harvard referencing", "Feedback on clarity and argument"],
+    forWho: ["Students writing term papers and essays", "Capstone and thesis students", "Anyone returning to study after a break"],
+    steps: STEPS,
+    receive: ["An outline you have shaped with us", "Section-by-section feedback", "A referencing checklist"],
+    faqs: [INTEGRITY_FAQ, { q: "Do you check my university's rules?", a: "Send us your course or program rules on outside help. We work within them, and we suggest you confirm with your instructor if you are unsure." }, COUNTRY_FAQ],
+  },
+  {
+    slug: "online-tutoring",
+    name: "One-to-one online tutoring",
+    summary: "Live lessons in accounting, finance, statistics, economics, Excel and Power BI.",
+    h1: "One-to-one online tutoring for university courses",
+    metaTitle: "Online Accounting & Business Tutor | Wise Hub",
+    metaDescription: "One-to-one online tutoring in accounting, finance, statistics, economics, Excel, Power BI and SQL for students in Canada, the USA and Europe.",
+    keywords: ["online accounting tutor", "online tutoring Canada", "statistics tutor online", "finance tutor", "Excel tutor"],
+    icon: "M3 5h18v11H3zM8 20h8M12 16v4",
+    intro: "Weekly or one-off lessons that follow your course outline, with practice questions between sessions.",
+    includes: ["Lessons that follow your syllabus", "Practice questions with explanations", "Help understanding lecture topics", "Single sessions or a weekly plan"],
+    forWho: ["Students who are falling behind", "Students aiming to raise their understanding before finals", "Beginners in accounting or statistics"],
+    steps: STEPS,
+    receive: ["Live explanations", "Practice material", "Notes on what to revise next"],
+    faqs: [INTEGRITY_FAQ, { q: "How long is a session?", a: "We agree the length with you in the quote, based on the topic and your schedule." }, COUNTRY_FAQ],
+  },
+  {
+    slug: "exam-preparation",
+    name: "Exam preparation",
+    summary: "Revision plans, practice questions and mock walk-throughs before midterms and finals.",
+    h1: "Midterm and final exam preparation coaching",
+    metaTitle: "Exam Preparation Coaching for University | Wise Hub",
+    metaDescription: "Midterm and final exam preparation: revision plan, topic review and practice questions for accounting, finance, statistics and economics courses.",
+    keywords: ["exam preparation help", "midterm review", "final exam tutor", "accounting exam help"],
+    icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+    intro: "Know what to revise and in what order. We build a plan from your syllabus and practise the question types you find hardest. We prepare you before the exam; we are never involved during it.",
+    includes: ["A revision plan to your exam date", "Review of weak topics", "Practice questions and mock walk-throughs", "Time management for exam day"],
+    forWho: ["Students with midterms or finals coming", "Students repeating a course"],
+    steps: STEPS,
+    receive: ["A dated revision plan", "Practice sets", "A short list of priority topics"],
+    faqs: [INTEGRITY_FAQ, COUNTRY_FAQ],
+  },
+  {
+    slug: "academic-consultation",
+    name: "Academic consultation",
+    summary: "Course choice, study planning and a way forward when a term is going badly.",
+    h1: "Academic consultation and study planning",
+    metaTitle: "Academic Consultation for Students | Wise Hub",
+    metaDescription: "Academic consultation for university students: course planning, study schedules, catch-up plans and project advice for Canada, the USA and Europe.",
+    keywords: ["academic consultation", "student consultant", "study plan help", "course selection advice"],
+    icon: "M4 5h16v11H9l-5 4z",
+    intro: "A focused conversation about where you are, what is due and what to do next.",
+    includes: ["Catch-up plan for missed weeks", "Study timetable around work and classes", "Project and capstone direction", "Career-relevant software skills to learn"],
+    forWho: ["Students juggling work and study", "International students", "Anyone unsure where to start"],
+    steps: STEPS,
+    receive: ["A written action plan", "Recommended next sessions only if useful"],
+    faqs: [INTEGRITY_FAQ, COUNTRY_FAQ],
+  },
+  {
+    slug: "data-project-guidance",
+    name: "Excel, Power BI and SQL project guidance",
+    summary: "Learn to build the model, dashboard or query your course project asks for.",
+    h1: "Excel, Power BI and SQL project guidance for students",
+    metaTitle: "Excel, Power BI & SQL Project Help | Wise Hub",
+    metaDescription: "Guidance for Excel, Power BI and SQL course projects: formulas, data models, dashboards and queries explained step by step so you can build them.",
+    keywords: ["Excel assignment help", "Power BI project help", "SQL assignment help", "data analysis tutor"],
+    icon: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+    intro: "Software projects are easier when someone shows you how the pieces fit. Share your screen, build it yourself and get help where you stick.",
+    includes: ["Formulas, pivot tables and financial models", "Power BI data models, measures and visuals", "SQL queries and database design", "Debugging your own file together"],
+    forWho: ["Business, accounting and analytics students", "Students new to spreadsheets or databases"],
+    steps: STEPS,
+    receive: ["Explanations on your own file", "Practice examples", "A checklist before you submit"],
+    faqs: [INTEGRITY_FAQ, COUNTRY_FAQ],
+  },
+];
+
+export type Subject = { slug: string; name: string; metaTitle: string; metaDescription: string; intro: string; topics: string[]; keywords: string[] };
+
+export const SUBJECTS: Subject[] = [
+  { slug: "accounting", name: "Accounting", metaTitle: "Accounting Assignment Help & Tutor | Wise Hub", metaDescription: "Accounting assignment guidance and tutoring: journal entries, financial statements, cost and managerial accounting explained for university students.", intro: "From your first debit and credit to consolidated statements and costing.", topics: ["Journal entries and the accounting cycle", "Financial statements", "Cash flow statements", "Cost and managerial accounting", "Budgeting and variance analysis", "IFRS and US GAAP concepts"], keywords: ["accounting assignment help", "financial accounting tutor", "managerial accounting help"] },
+  { slug: "finance", name: "Finance", metaTitle: "Finance Assignment Help & Tutor | Wise Hub", metaDescription: "Finance assignment guidance and tutoring: time value of money, capital budgeting, valuation, risk and ratio analysis for university students.", intro: "Make the formulas mean something, then apply them with confidence.", topics: ["Time value of money", "Capital budgeting", "Cost of capital", "Valuation", "Risk and return", "Ratio analysis"], keywords: ["finance assignment help", "corporate finance tutor", "capital budgeting help"] },
+  { slug: "statistics", name: "Statistics", metaTitle: "Statistics Assignment Help & Tutor | Wise Hub", metaDescription: "Statistics assignment guidance: probability, hypothesis testing, regression and interpreting results in Excel for university and business students.", intro: "Choose the right test, run it and explain what the result says.", topics: ["Descriptive statistics", "Probability and distributions", "Confidence intervals", "Hypothesis testing", "Regression", "Interpreting software output"], keywords: ["statistics assignment help", "business statistics tutor", "regression help"] },
+  { slug: "economics", name: "Economics", metaTitle: "Economics Assignment Help & Tutor | Wise Hub", metaDescription: "Economics assignment guidance and tutoring in micro, macro and managerial economics, with diagrams and problem sets explained for students.", intro: "Understand the diagram first and the answer follows.", topics: ["Supply and demand", "Elasticity", "Costs and market structures", "National income", "Monetary and fiscal policy", "Managerial economics"], keywords: ["economics assignment help", "microeconomics tutor", "macroeconomics help"] },
+  { slug: "excel-power-bi-sql", name: "Excel, Power BI and SQL", metaTitle: "Excel, Power BI & SQL Tutor for Students | Wise Hub", metaDescription: "Learn Excel, Power BI and SQL for your coursework: formulas, pivot tables, DAX measures, dashboards, queries and database design.", intro: "Practical data skills for coursework and your first job.", topics: ["Excel formulas and pivot tables", "Financial modelling", "Power BI and DAX", "Dashboards", "SQL queries and joins", "Database design"], keywords: ["Excel tutor", "Power BI tutor", "SQL tutor online"] },
+  { slug: "business-management", name: "Business and management", metaTitle: "Business Assignment Help & Guidance | Wise Hub", metaDescription: "Business and management assignment guidance: case study analysis, reports, strategy frameworks, operations and presentations for students.", intro: "Turn a long case into a clear argument and recommendation.", topics: ["Case study analysis", "Business report structure", "Strategy frameworks", "Operations management", "Marketing principles", "Presentations"], keywords: ["business assignment help", "case study guidance", "management report help"] },
+];
+
+export type Course = { code: string; title: string; subject: string };
+export type University = { slug: string; name: string; short: string; country: "Canada" | "United States"; city: string; source: string; courses: Course[] };
+
+const c = (code: string, title: string, subject: string): Course => ({ code, title, subject });
+
+/** Course codes and titles checked against the linked university pages in December 2026. Re-check once a year. */
+export const UNIVERSITIES: University[] = [
+  { slug: "university-of-toronto", name: "University of Toronto", short: "U of T", country: "Canada", city: "Toronto, Ontario", source: "https://artsci.calendar.utoronto.ca/section/Rotman-Commerce", courses: [c("RSM219H1", "Introduction to Financial Accounting", "accounting"), c("RSM222H1", "Management Accounting I", "accounting")] },
+  { slug: "mcgill-university", name: "McGill University", short: "McGill", country: "Canada", city: "Montreal, Quebec", source: "https://coursecatalogue.mcgill.ca/en/undergraduate/management/programs/management-core/", courses: [c("MGCR 211", "Introduction to Financial Accounting", "accounting"), c("MGCR 271", "Business Statistics", "statistics"), c("MGCR 293", "Managerial Economics", "economics"), c("MGCR 341", "Introduction to Finance", "finance"), c("MGCR 233", "Data Programming for Business", "excel-power-bi-sql")] },
+  { slug: "university-of-waterloo", name: "University of Waterloo", short: "Waterloo", country: "Canada", city: "Waterloo, Ontario", source: "https://uwaterloo.ca/computing-financial-management/fall-2026-course-selection", courses: [c("STAT 230", "Probability", "statistics"), c("STAT 231", "Statistics", "statistics"), c("ECON 101", "Introduction to Microeconomics", "economics"), c("ECON 102", "Introduction to Macroeconomics", "economics"), c("AFM 274", "Introduction to Corporate Finance", "finance")] },
+  { slug: "york-university", name: "York University", short: "York", country: "Canada", city: "Toronto, Ontario", source: "https://course-outlines.laps.yorku.ca/files/2025/11/W26-ADMS-2500-Course-Outline.pdf", courses: [c("ADMS 2500", "Introduction to Financial Accounting", "accounting")] },
+  { slug: "ubc-okanagan", name: "University of British Columbia (Okanagan)", short: "UBC Okanagan", country: "Canada", city: "Kelowna, British Columbia", source: "https://okanagan.calendar.ubc.ca/course-descriptions/courses/commo-293-financial-accounting", courses: [c("COMM_O 293", "Financial Accounting", "accounting")] },
+  { slug: "new-york-university", name: "New York University (Stern)", short: "NYU Stern", country: "United States", city: "New York", source: "https://bulletins.nyu.edu/courses/acct_ub/acct_ub.pdf", courses: [c("ACCT-UB 1", "Principles of Financial Accounting", "accounting"), c("ACCT-UB 4", "Managerial Accounting", "accounting")] },
+  { slug: "uc-berkeley", name: "University of California, Berkeley", short: "UC Berkeley", country: "United States", city: "Berkeley, California", source: "https://haas.berkeley.edu/undergrad/academics/courses/", courses: [c("UGBA 102A", "Financial Accounting", "accounting"), c("UGBA 102B", "Managerial Accounting", "accounting"), c("UGBA 103", "Introduction to Finance", "finance"), c("DATA C8", "Foundations of Data Science", "statistics")] },
+  { slug: "ut-austin", name: "University of Texas at Austin", short: "UT Austin", country: "United States", city: "Austin, Texas", source: "https://catalog.utexas.edu/courses/acc/", courses: [c("ACC 311", "Fundamentals of Financial Accounting", "accounting"), c("ACC 312", "Fundamentals of Managerial Accounting", "accounting")] },
+  { slug: "mit", name: "Massachusetts Institute of Technology", short: "MIT", country: "United States", city: "Cambridge, Massachusetts", source: "https://catalog.mit.edu/degree-charts/computer-science-economics-data-science-course-6-14/", courses: [c("14.01", "Principles of Microeconomics", "economics")] },
+];
+
+export type Region = { slug: string; name: string; metaTitle: string; metaDescription: string; h1: string; intro: string; points: string[]; places: string[] };
+
+export const REGIONS: Region[] = [
+  { slug: "canada", name: "Canada", metaTitle: "Assignment Help & Tutoring in Canada | Wise Hub", metaDescription: "Online assignment guidance, paper coaching and tutoring for university and college students in Toronto, Montreal, Vancouver, Calgary and across Canada.", h1: "Assignment guidance and tutoring for students in Canada", intro: "Online help that follows Canadian course outlines, IFRS and ASPE concepts and your term dates.", points: ["Sessions agreed in your time zone", "IFRS and ASPE accounting concepts", "APA and Chicago referencing"], places: ["Toronto", "Montreal", "Vancouver", "Calgary", "Ottawa", "Waterloo"] },
+  { slug: "usa", name: "United States", metaTitle: "Assignment Help & Online Tutor in the USA | Wise Hub", metaDescription: "Assignment guidance, research paper coaching and online tutoring for college students across the USA: accounting, finance, statistics and economics.", h1: "Assignment guidance and tutoring for college students in the USA", intro: "Help matched to your syllabus, US GAAP concepts and semester or quarter schedule.", points: ["Eastern to Pacific time sessions by agreement", "US GAAP concepts", "APA and MLA referencing"], places: ["New York", "California", "Texas", "Massachusetts", "Illinois", "Florida"] },
+  { slug: "europe", name: "Europe", metaTitle: "Assignment & Thesis Guidance in Europe | Wise Hub", metaDescription: "Online assignment, thesis and dissertation guidance for students in the UK, Ireland, Germany, the Netherlands and across Europe, taught in English.", h1: "Assignment and thesis guidance for students in Europe", intro: "English-language guidance for coursework, theses and dissertations, including international programmes.", points: ["UK, Central and Eastern European time sessions", "IFRS accounting concepts", "Harvard and APA referencing"], places: ["United Kingdom", "Ireland", "Germany", "Netherlands", "France", "Sweden"] },
+];
+
+export const HOME_FAQS: Faq[] = [
+  INTEGRITY_FAQ,
+  { q: "What help can I get with an assignment?", a: "We explain the question and marking guide, teach the method with similar examples, help you plan, and give feedback on your own draft." },
+  { q: "How much does it cost?", a: "Each request gets a free quote based on the subject, level, amount of material and deadline. You see the price before any session starts." },
+  { q: "Which subjects do you cover?", a: "Accounting, finance, statistics, economics, business and management, and Excel, Power BI and SQL." },
+  { q: "Are you connected to my university?", a: "No. We are an independent service and are not affiliated with or endorsed by any university." },
+  COUNTRY_FAQ,
+];

@@ -6,9 +6,9 @@ import { getSettings } from "@/lib/settings";
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  title: "Blog: Bookkeeping, Excel, Power BI and Study Guides",
+  title: "Study Guides for Assignments, Papers and Exams",
   description:
-    "Practical articles on bookkeeping, Excel formulas, Power BI, databases and accounting study help for businesses and university students.",
+    "Study guides on assignments, research papers, exams, accounting, Excel and data for university students, plus bookkeeping tips for businesses.",
   alternates: { canonical: "/blog" },
 };
 
@@ -21,9 +21,9 @@ export default async function BlogPage() {
         <section className="page-hero">
           <div className="wrap stack" style={{ gap: 12 }}>
             <span className="eyebrow">Blog</span>
-            <h1 className="h2">Guides for clean books and clear data</h1>
+            <h1 className="h2">Study guides and practical articles</h1>
             <p className="lead" style={{ maxWidth: 640 }}>
-              Bookkeeping, Excel, Power BI, databases and accounting study help, written for business owners and students.
+              Assignments, papers, exams, accounting, Excel and data, written for students and business owners.
             </p>
           </div>
         </section>
