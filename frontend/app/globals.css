@@ -361,3 +361,11 @@ main.wrap { width: 100%; }
 /* Large screens: scale the whole page up so text and cards do not look small in a narrow centre column. */
 @media (min-width: 1600px) { body { zoom: 1.15; } }
 @media (min-width: 2200px) { body { zoom: 1.4; } }
+
+/* ---- OneAccounts band and footer links ---- */
+.software-band { background: var(--mint); border-block: 1px solid var(--line); }
+.footer-others { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding-block: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+.footer-others b { color: var(--gold); }
+.footer-others a { color: #dce8e7; text-decoration: none; display: flex; flex-direction: column; padding: 6px 0; font-weight: 600; }
+.footer-others a:hover { color: #fff; text-decoration: underline; }
+.footer-others span { font-weight: 400; font-size: 14px; opacity: .8; }

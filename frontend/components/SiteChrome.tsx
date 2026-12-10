@@ -1,5 +1,6 @@
 import { Brand } from "./Logo";
 import NavMenu from "./NavMenu";
+import { OTHER_SITES } from "@/lib/partner";
 import type { SiteSettings } from "@/lib/settings";
 import { REGIONS, STUDENT_SERVICES, SUBJECTS, UNIVERSITIES } from "@/lib/study";
 
@@ -51,6 +52,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 <a href="/#faq">FAQs</a><a href="/academic-integrity">Academic integrity</a><a href="/business">For business</a><a href="/#contact">Contact us</a>
               </div>
             </div>
+            <a href="/partners/one-accounts">OneAccounts</a>
             <a href="/#contact" className="btn btn-dark">Free quote</a>
           </NavMenu>
         </div>
@@ -75,6 +77,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <nav aria-label="Universities"><b>Universities</b>{UNIVERSITIES.slice(0, 6).map((x) => <a key={x.slug} href={`/universities/${x.slug}`}>{x.short}</a>)}<a href="/universities">All universities</a></nav>
           <nav aria-label="Student services"><b>Services</b>{STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}</nav>
           <nav aria-label="Study help and company"><b>Study help in</b>{REGIONS.map((x) => <a key={x.slug} href={`/study-help/${x.slug}`}>{x.name}</a>)}<a href="/study">Study Hub</a><a href="/blog">Blog</a><a href="/business">For business</a><a href="/academic-integrity">Academic integrity</a></nav>
+        </div>
+        <div className="footer-others">
+          <b>Our other businesses</b>
+          {OTHER_SITES.map((x) => <a key={x.href} href={x.href} target="_blank" rel="noopener">{x.name}<span>{x.text}</span></a>)}
         </div>
         <div className="footer-bottom">
           <div className="line">

@@ -6,6 +6,7 @@ import { formatDate, getPosts, getResources } from "@/lib/content";
 import { kindLabel } from "@/components/ResourceCard";
 import { digitsOnly, getSettings } from "@/lib/settings";
 import { SERVICES } from "@/lib/services";
+import { PARTNER, PARTNER_FACTS, PARTNER_MODULES, PARTNER_NOTE, PARTNER_PLANS } from "@/lib/partner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BENEFITS, CATCH_UP, HOME_FAQS, PRICING_ROWS, REGIONS, SAFE_STEPS, STUDENT_SERVICES, SUBJECTS, TOOLS_TABLE, UNIVERSITIES } from "@/lib/study";
 
@@ -80,6 +81,34 @@ export default async function Home() {
               {STUDENT_SERVICES.map((x) => (
                 <a className="card service-card" href={`/services/${x.slug}`} key={x.slug}><h3>{x.name}</h3><p>{x.summary}</p><span className="more">Learn more</span></a>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="software" className="software-band">
+          <div className="wrap section stack" style={{ gap: 28 }}>
+            <div className="stack" style={{ maxWidth: 780 }}>
+              <span className="eyebrow">Accounting software for your business</span>
+              <h2 className="h2">OneAccounts: cloud accounting software for NGOs, property managers and traders</h2>
+              <p className="lead">{PARTNER.tagline} One cloud ledger where every figure opens to the document behind it. Built and run by the owner of Professionals Wise Hub.</p>
+            </div>
+            <div className="grid-cards">
+              {PARTNER_MODULES.slice(0, 3).map((m) => (
+                <article className="card" key={m.title}><h3>{m.title}</h3><ul className="check-list">{m.points.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul></article>
+              ))}
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Plan</th><th>Price per month</th><th>Billed</th></tr></thead>
+                <tbody>{PARTNER_PLANS.map((x) => <tr key={x.name}><td><b>{x.name}</b></td><td>Rs {x.price.toLocaleString("en-US")}</td><td>{x.unit}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <ul className="ticks">{PARTNER_FACTS.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="hint">{PARTNER_NOTE}</p>
+            <div className="actions">
+              <a className="btn btn-dark" href={PARTNER.trial} target="_blank" rel="noopener noreferrer">Start a free trial</a>
+              <a className="btn btn-line" href={PARTNER.pagePath}>See all features</a>
+              <a className="btn btn-line" href={PARTNER.site} target="_blank" rel="noopener noreferrer">Visit oneaccountsbysiqbal.com</a>
             </div>
           </div>
         </section>
