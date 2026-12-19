@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     ...[
-      "/subjects", "/universities", "/business", "/academic-integrity",
+      "/subjects", "/universities", "/business", "/academic-integrity", "/pricing", "/safe-online-help",
       ...STUDENT_SERVICES.map((s) => `/services/${s.slug}`),
       ...SUBJECTS.map((s) => `/subjects/${s.slug}`),
       ...UNIVERSITIES.map((u) => `/universities/${u.slug}`),

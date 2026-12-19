@@ -32,6 +32,35 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
+/** FAQ shown as two columns of accent cards. Same search-engine data as FaqList, so Google still reads every question. */
+export function FaqGrid({ faqs }: { faqs: Faq[] }) {
+  const cols: Faq[][] = [[], []];
+  faqs.forEach((f, i) => cols[i % 2].push(f));
+  const accents = ["teal", "gold", "blue", "coral", "violet"];
+  let n = 0;
+  return (
+    <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
+      <div className="faq-grid">
+        {cols.map((col, ci) => (
+          <div className="faq-col" key={ci}>
+            {col.map((f) => {
+              const ac = accents[n % accents.length];
+              n += 1;
+              return (
+                <details className={`faq-card ac-${ac}`} key={f.q}>
+                  <summary><span>{f.q}</span><i aria-hidden="true" /></summary>
+                  <p>{f.a}</p>
+                </details>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function QuoteBox({ title = "Get a free quote", text = "Send your course code, task and deadline. We reply with how we can help and the price." }: { title?: string; text?: string }) {
   return (
     <div className="cta-box">

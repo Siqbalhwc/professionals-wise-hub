@@ -13,7 +13,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>Online study guidance for students in Canada, the United States and Europe</span>
+          <span className="topbar-left">Online study guidance for students in Canada, the United States and Europe</span>
           <span className="topbar-right">
             {settings.hours && <span>{settings.hours}</span>}
             {settings.phone && <span className="mono">{settings.phone}</span>}
@@ -52,7 +52,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             <div className="dd">
               <a href="/academic-integrity" className="dd-top">Support</a>
               <div className="dd-menu">
-                <a href="/#faq">FAQs</a><a href="/academic-integrity">Academic integrity</a><a href="/business">For business</a><a href="/#contact">Contact us</a>
+                <a href="/pricing">Pricing</a><a href="/#faq">FAQs</a><a href="/safe-online-help">Safe online help</a><a href="/academic-integrity">Academic integrity</a><a href="/business">For business</a><a href="/#contact">Contact us</a>
               </div>
             </div>
             <a href="/partners/one-accounts">OneAccounts</a>
@@ -78,22 +78,23 @@ function MobileBar({ settings }: { settings: SiteSettings }) {
 }
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
+  const socials = [settings.linkedin, settings.instagram, settings.facebook, settings.youtube].filter((u) => u.trim() !== "");
   return (
     <>
     <footer className="footer">
       <div className="wrap">
-        <div className="footer-top">
-          <Brand variant="dark" />
-          <span className="footer-about">Independent tutoring, assignment guidance and consultation for students in Canada, the USA and Europe.</span>
-          <div className="footer-links">
-            {[settings.linkedin, settings.instagram, settings.facebook, settings.youtube].filter((u) => u.trim() !== "").map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{hostLabel(u)}</a>)}
+        <div className="footer-main">
+          <div className="footer-brand">
+            <Brand variant="dark" />
+            <p className="footer-about">Independent tutoring, assignment guidance and consultation for students in Canada, the USA and Europe.</p>
+            {socials.length > 0 && <div className="footer-links">{socials.map((u) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{hostLabel(u)}</a>)}</div>}
           </div>
-        </div>
-        <div className="footer-cols">
-          <nav aria-label="Popular subjects"><b>Popular subjects</b>{SUBJECTS.map((x) => <a key={x.slug} href={`/subjects/${x.slug}`}>{x.name}</a>)}</nav>
-          <nav aria-label="Universities"><b>Universities</b>{UNIVERSITIES.slice(0, 6).map((x) => <a key={x.slug} href={`/universities/${x.slug}`}>{x.short}</a>)}<a href="/universities">All universities</a></nav>
-          <nav aria-label="Student services"><b>Services</b>{STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}</nav>
-          <nav aria-label="Study help and company"><b>Study help in</b>{REGIONS.map((x) => <a key={x.slug} href={`/study-help/${x.slug}`}>{x.name}</a>)}<a href="/study">Study Hub</a><a href="/blog">Blog</a><a href="/business">For business</a><a href="/academic-integrity">Academic integrity</a></nav>
+          <div className="footer-rows">
+            <nav aria-label="Popular subjects"><b>Subjects</b>{SUBJECTS.slice(0, 6).map((x) => <a key={x.slug} href={`/subjects/${x.slug}`}>{x.name}</a>)}<a href="/subjects" className="all">All subjects</a></nav>
+            <nav aria-label="Universities"><b>Universities</b>{UNIVERSITIES.slice(0, 6).map((x) => <a key={x.slug} href={`/universities/${x.slug}`}>{x.short}</a>)}<a href="/universities" className="all">All universities</a></nav>
+            <nav aria-label="Student services"><b>Services</b>{STUDENT_SERVICES.map((x) => <a key={x.slug} href={`/services/${x.slug}`}>{x.name}</a>)}</nav>
+            <nav aria-label="Study help and company"><b>Help</b>{REGIONS.map((x) => <a key={x.slug} href={`/study-help/${x.slug}`}>{x.name}</a>)}<a href="/pricing">Pricing</a><a href="/study">Study Hub</a><a href="/blog">Blog</a><a href="/business">For business</a><a href="/safe-online-help">Safe online help</a><a href="/academic-integrity">Academic integrity</a></nav>
+          </div>
         </div>
         <div className="footer-others">
           <b>Our other businesses</b>
@@ -103,7 +104,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="line">
             <span>© {new Date().getFullYear()} Professionals Wise Hub. Expertise. Solutions. Knowledge.</span>
             <span className="topbar-right">
-              {settings.hours && <span>Open hours: {settings.hours}</span>}
+              {settings.hours && <span>{settings.hours}</span>}
               {settings.phone && <span className="mono">{settings.phone}</span>}
             </span>
           </div>

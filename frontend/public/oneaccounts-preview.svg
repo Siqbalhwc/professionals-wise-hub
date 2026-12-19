@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" role="img" aria-label="Illustration of a cloud ledger where a figure opens to the document behind it">
+  <!-- Illustration, not a screenshot. To show your real product screenshot, add a PNG here and change "preview" in frontend/lib/partner.ts. -->
+  <rect x="20" y="14" width="520" height="312" rx="16" fill="#ffffff"/>
+  <path d="M20 30a16 16 0 0 1 16-16h488a16 16 0 0 1 16 16v18H20z" fill="#e8eef0"/>
+  <circle cx="42" cy="31" r="5" fill="#f0a39a"/><circle cx="60" cy="31" r="5" fill="#f2cf80"/><circle cx="78" cy="31" r="5" fill="#9ccfa8"/>
+  <rect x="110" y="24" width="260" height="14" rx="7" fill="#fff"/>
+  <rect x="20" y="48" width="118" height="278" fill="#0c2b34"/>
+  <rect x="36" y="66" width="22" height="22" rx="6" fill="#0b6e75"/><rect x="66" y="72" width="56" height="9" rx="4.5" fill="#dce8e7"/>
+  <rect x="36" y="110" width="86" height="9" rx="4.5" fill="#f2b544"/>
+  <rect x="36" y="136" width="70" height="9" rx="4.5" fill="#4c7480"/>
+  <rect x="36" y="162" width="78" height="9" rx="4.5" fill="#4c7480"/>
+  <rect x="36" y="188" width="62" height="9" rx="4.5" fill="#4c7480"/>
+  <rect x="36" y="214" width="74" height="9" rx="4.5" fill="#4c7480"/>
+  <rect x="158" y="64" width="110" height="64" rx="10" fill="#e1efec"/>
+  <rect x="172" y="78" width="46" height="8" rx="4" fill="#0b6e75" opacity=".55"/><rect x="172" y="96" width="72" height="16" rx="5" fill="#0b6e75"/>
+  <rect x="280" y="64" width="110" height="64" rx="10" fill="#fff4d9"/>
+  <rect x="294" y="78" width="46" height="8" rx="4" fill="#a87400" opacity=".55"/><rect x="294" y="96" width="64" height="16" rx="5" fill="#f2b544"/>
+  <rect x="402" y="64" width="124" height="64" rx="10" fill="#e8f0fb"/>
+  <g fill="#2b5aa6"><rect x="418" y="104" width="12" height="12" rx="2"/><rect x="436" y="94" width="12" height="22" rx="2"/><rect x="454" y="82" width="12" height="34" rx="2"/><rect x="472" y="88" width="12" height="28" rx="2"/><rect x="490" y="76" width="12" height="40" rx="2"/></g>
+  <rect x="158" y="146" width="368" height="26" rx="6" fill="#f3f6f5"/>
+  <rect x="170" y="156" width="60" height="7" rx="3.5" fill="#9fb3b1"/><rect x="330" y="156" width="40" height="7" rx="3.5" fill="#9fb3b1"/><rect x="470" y="156" width="44" height="7" rx="3.5" fill="#9fb3b1"/>
+  <g fill="#cfdcda"><rect x="170" y="190" width="120" height="7" rx="3.5"/><rect x="330" y="190" width="50" height="7" rx="3.5"/><rect x="470" y="190" width="44" height="7" rx="3.5"/>
+  <rect x="170" y="212" width="96" height="7" rx="3.5"/><rect x="330" y="212" width="50" height="7" rx="3.5"/><rect x="470" y="212" width="44" height="7" rx="3.5"/></g>
+  <rect x="158" y="232" width="368" height="30" rx="8" fill="#e1efec" stroke="#0b6e75" stroke-width="1.5"/>
+  <rect x="170" y="243" width="130" height="8" rx="4" fill="#0b6e75"/><rect x="470" y="243" width="44" height="8" rx="4" fill="#0b6e75"/>
+  <g transform="translate(372 266)"><rect width="152" height="46" rx="10" fill="#fff" stroke="#d5dedc"/><rect x="12" y="12" width="22" height="22" rx="4" fill="#0c2b34"/><path d="M17 20h12M17 25h12M17 30h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="44" y="14" width="76" height="7" rx="3.5" fill="#0c2b34"/><rect x="44" y="27" width="52" height="6" rx="3" fill="#9fb3b1"/><circle cx="134" cy="23" r="7" fill="#0b6e75"/><path d="M130.5 23l2.5 2.5 4-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect x="158" y="282" width="190" height="8" rx="4" fill="#cfdcda"/><rect x="158" y="298" width="130" height="8" rx="4" fill="#cfdcda"/>
+</svg>

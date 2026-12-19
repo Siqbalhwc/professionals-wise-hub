@@ -12,9 +12,18 @@ export const PARTNER = {
   pagePath: "/partners/one-accounts",
   /** Logo file in frontend/public. Replace the file (same name) with your real logo. */
   logo: "/oneaccounts-logo.svg",
+  /** Picture shown beside the home page card. Replace the file with a real screenshot (same name) when you have one. */
+  preview: "/oneaccounts-preview.svg",
   /** One short line for the small card on the home page. */
   blurb: "Cloud accounting software for NGOs, property managers and trading businesses. One ledger where every figure opens to the document behind it.",
 };
+
+/** Three short points for the home page card. */
+export const PARTNER_HIGHLIGHTS = [
+  "One cloud ledger: every figure opens to its document",
+  "Built for Pakistan: rupees and withholding tax inside the entry",
+  "10-day free trial, no credit card",
+];
 
 /** Prices are in Pakistani rupees per month, as listed on oneaccountsbysiqbal.com/pricing. Check there before quoting. */
 export const PARTNER_PLANS = [

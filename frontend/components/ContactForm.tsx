@@ -86,23 +86,25 @@ export default function ContactForm() {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
-      <div className="field">
-        <label htmlFor="c-name">Your name</label>
-        <input id="c-name" name="name" type="text" autoComplete="name" maxLength={120} required />
-      </div>
-      <div className="field">
-        <label htmlFor="c-email">Email</label>
-        <input id="c-email" name="email" type="email" autoComplete="email" maxLength={200} required />
-      </div>
-      <div className="field">
-        <label htmlFor="c-topic">What do you need?</label>
-        <select id="c-topic" name="topic" defaultValue={SERVICES[0]}>
-          {SERVICES.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
+      <div className="field-pair">
+        <div className="field">
+          <label htmlFor="c-name">Your name</label>
+          <input id="c-name" name="name" type="text" autoComplete="name" maxLength={120} required />
+        </div>
+        <div className="field">
+          <label htmlFor="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autoComplete="email" maxLength={200} required />
+        </div>
       </div>
       <div className="field-pair">
+        <div className="field">
+          <label htmlFor="c-topic">What do you need?</label>
+          <select id="c-topic" name="topic" defaultValue={SERVICES[0]}>
+            {SERVICES.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </div>
         <div className="field">
           <label htmlFor="c-country">Your country</label>
           <select id="c-country" name="country" defaultValue={COUNTRIES[0]}>
@@ -111,21 +113,23 @@ export default function ContactForm() {
             ))}
           </select>
         </div>
+      </div>
+      <div className="field-pair">
+        <div className="field">
+          <label htmlFor="c-course">University and course code, or software</label>
+          <input id="c-course" name="course" type="text" maxLength={150} placeholder="For example: McGill MGCR 211, or Xero" />
+        </div>
         <div className="field">
           <label htmlFor="c-deadline">Deadline (optional)</label>
           <input id="c-deadline" name="deadline" type="date" />
         </div>
       </div>
       <div className="field">
-        <label htmlFor="c-course">University and course code, or software</label>
-        <input id="c-course" name="course" type="text" maxLength={150} placeholder="For example: McGill MGCR 211, or Xero" />
-      </div>
-      <div className="field">
         <label htmlFor="c-msg">What do you need help with?</label>
         <textarea
           id="c-msg"
           name="message"
-          rows={4}
+          rows={3}
           maxLength={4500}
           placeholder="For example: I do not understand cash flow statements and my assignment is due next week."
           required

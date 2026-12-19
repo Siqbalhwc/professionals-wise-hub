@@ -194,7 +194,7 @@ export const HOME_FAQS: Faq[] = [
 export const BENEFITS = [
   { title: "One-to-one online sessions", text: "Live explanations that follow your course outline.", cta: "Book a session", href: "/#contact" },
   { title: "Worked examples", text: "Similar problems solved step by step so you can solve your own.", cta: "See services", href: "/services" },
-  { title: "Price before you pay", text: "A free quote for every request, based on level and deadline.", cta: "See pricing", href: "/#pricing" },
+  { title: "Price before you pay", text: "A free quote for every request, based on level and deadline.", cta: "See pricing", href: "/pricing" },
   { title: "Feedback on your draft", text: "Comments on the work you wrote: logic, method and clarity.", cta: "Assignment guidance", href: "/services/assignment-help" },
   { title: `${SUBJECTS.length} subject areas`, text: "Accounting, finance, statistics, economics, business, bookkeeping, financial modelling, analytics, information systems, and Excel, Power BI and SQL.", cta: "Browse subjects", href: "/subjects" },
   { title: "Direct support", text: "Message us with your question and deadline.", cta: "Contact us", href: "/#contact" },
