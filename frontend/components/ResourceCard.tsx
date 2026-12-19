@@ -1,4 +1,5 @@
-import type { Resource } from "@/lib/content";
+import { resourcePath, type Resource } from "@/lib/content";
+import { youtubeId, youtubeThumb } from "@/lib/video";
 
 const KIND_LABEL: Record<Resource["kind"], string> = {
   pdf: "PDF notes",
@@ -12,14 +13,15 @@ export function kindLabel(kind: Resource["kind"]): string {
   return KIND_LABEL[kind];
 }
 
-function youtubeId(url: string): string | null {
-  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : null;
+/** Returns the YouTube video code when this resource is a YouTube video. */
+export function resourceYoutubeId(r: Resource): string | null {
+  return r.kind === "video" && r.external_url ? youtubeId(r.external_url) : null;
 }
 
 export function ResourceCard({ r }: { r: Resource }) {
-  const yt = r.kind === "video" && r.external_url ? youtubeId(r.external_url) : null;
+  const yt = resourceYoutubeId(r);
   const href = r.file_url || r.external_url;
+  const page = resourcePath(r);
 
   return (
     <article className="res-card">
@@ -27,31 +29,23 @@ export function ResourceCard({ r }: { r: Resource }) {
         <span className="kind">{KIND_LABEL[r.kind]}</span>
         {r.subject && <span className="subject">{r.subject}</span>}
       </div>
-      <h3>{r.title}</h3>
+      <h3><a href={page} className="res-title-link">{r.title}</a></h3>
       {r.description && <p>{r.description}</p>}
 
-      {r.kind === "video" && yt && (
-        <div className="video-box">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${yt}`}
-            title={r.title}
-            loading="lazy"
-            allow="accelerometer; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
+      {/* YouTube videos play on our own page, so visitors stay on this site. */}
+      {yt && (
+        <a className="video-thumb" href={page} aria-label={`Watch: ${r.title}`}>
+          <img src={youtubeThumb(yt)} alt="" loading="lazy" />
+          <span className="play" aria-hidden="true">▶</span>
+        </a>
       )}
       {r.kind === "video" && !yt && r.file_url && (
         <video controls preload="metadata" className="media" src={r.file_url} />
       )}
       {r.kind === "image" && r.file_url && <img className="media" src={r.file_url} alt={r.title} loading="lazy" />}
-      {r.kind === "text" && r.body && (
-        <details>
-          <summary>Read the notes</summary>
-          <div className="text-body">{r.body}</div>
-        </details>
-      )}
 
+      {yt && <a className="btn btn-dark btn-sm" href={page}>Watch on this site</a>}
+      {r.kind === "text" && r.body && <a className="btn btn-dark btn-sm" href={page}>Read the notes</a>}
       {r.kind === "pdf" && href && (
         <a className="btn btn-dark btn-sm" href={href} target="_blank" rel="noopener noreferrer">
           Open the PDF

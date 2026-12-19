@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-label="Stacked books, a video lesson and a PDF note from the free study library">
+  <rect width="420" height="300" rx="20" fill="#123B47"/>
+  <circle cx="60" cy="52" r="60" fill="#F2B544" opacity=".12"/>
+  <!-- books -->
+  <rect x="40" y="206" width="170" height="30" rx="6" fill="#F2B544"/>
+  <rect x="40" y="206" width="14" height="30" rx="4" fill="#0C2B34" opacity=".25"/>
+  <rect x="62" y="216" width="70" height="6" rx="3" fill="#0C2B34" opacity=".6"/>
+  <rect x="54" y="172" width="150" height="34" rx="6" fill="#0B6E75"/>
+  <rect x="54" y="172" width="14" height="34" rx="4" fill="#0C2B34" opacity=".25"/>
+  <rect x="78" y="184" width="60" height="6" rx="3" fill="#fff" opacity=".8"/>
+  <rect x="48" y="140" width="160" height="32" rx="6" fill="#E1EFEC"/>
+  <rect x="48" y="140" width="14" height="32" rx="4" fill="#0C2B34" opacity=".2"/>
+  <rect x="72" y="151" width="80" height="6" rx="3" fill="#0C2B34" opacity=".55"/>
+  <!-- video card -->
+  <rect x="236" y="40" width="148" height="104" rx="14" fill="#0C2B34" stroke="#2C5560"/>
+  <circle cx="310" cy="88" r="28" fill="#F2B544"/>
+  <path d="M302 74 L324 88 L302 102 Z" fill="#0C2B34"/>
+  <rect x="250" y="126" width="80" height="6" rx="3" fill="#2C5560"/>
+  <!-- pdf card -->
+  <rect x="236" y="160" width="148" height="86" rx="14" fill="#fff"/>
+  <rect x="252" y="176" width="44" height="22" rx="6" fill="#0B6E75"/>
+  <text x="274" y="192" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>
+  <rect x="252" y="210" width="100" height="7" rx="3.5" fill="#D5DEDC"/>
+  <rect x="252" y="224" width="70" height="7" rx="3.5" fill="#D5DEDC"/>
+  <!-- free badge -->
+  <circle cx="378" cy="168" r="22" fill="#F2B544"/>
+  <text x="378" y="173" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0C2B34" text-anchor="middle">FREE</text>
+</svg>

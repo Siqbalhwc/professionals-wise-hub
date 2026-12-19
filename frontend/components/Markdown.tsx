@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { youtubeEmbedSrc, youtubeId } from "@/lib/video";
 
 /**
  * Small, safe Markdown renderer for articles. It never injects raw HTML.
@@ -80,6 +81,25 @@ export function Markdown({ source }: { source: string }) {
       flushPara();
       flushList();
       out.push(<hr key={`r${n++}`} />);
+      continue;
+    }
+    // A YouTube link on its own line plays inside the article, so readers stay on our site.
+    const yt = /^https:\/\/\S+$/i.test(t) ? youtubeId(t) : null;
+    if (yt) {
+      flushPara();
+      flushList();
+      out.push(
+        <div className="video-box" key={`v${n++}`}>
+          <iframe
+            src={youtubeEmbedSrc(yt)}
+            title="Video"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>,
+      );
       continue;
     }
     const img = t.match(/^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/);

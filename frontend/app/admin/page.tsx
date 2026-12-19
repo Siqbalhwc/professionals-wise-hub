@@ -6,6 +6,8 @@ import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { DEFAULT_SETTINGS, SETTING_KEYS, type SiteSettings } from "@/lib/settings";
 import PostsAdmin from "@/components/admin/PostsAdmin";
 import ResourcesAdmin from "@/components/admin/ResourcesAdmin";
+import ResultsAdmin from "@/components/admin/ResultsAdmin";
+import TutorsAdmin from "@/components/admin/TutorsAdmin";
 
 type Inquiry = {
   id: string;
@@ -21,7 +23,7 @@ const DETAIL_FIELDS: { key: keyof SiteSettings; label: string; hint: string }[] 
   { key: "phone", label: "Phone number", hint: "+966 56 718 7889" },
   { key: "whatsapp", label: "WhatsApp number", hint: "+966 56 718 7889" },
   { key: "email", label: "Email address", hint: "name@yourdomain.com" },
-  { key: "hours", label: "Working hours", hint: "Mon to Fri, 9:00 to 18:00 (Riyadh time)" },
+  { key: "hours", label: "Working hours (shown in the top bar, contact section and footer)", hint: "Mon to Sat, 10:00 to 20:00 Pakistan time (PKT)" },
 ];
 
 const SOCIAL_FIELDS: { key: keyof SiteSettings; label: string; hint: string }[] = [
@@ -130,7 +132,7 @@ function Login() {
 }
 
 function Dashboard({ session }: { session: Session }) {
-  const [tab, setTab] = useState<"contact" | "posts" | "resources" | "enquiries">("posts");
+  const [tab, setTab] = useState<"contact" | "posts" | "resources" | "results" | "tutors" | "enquiries">("posts");
 
   return (
     <>
@@ -154,6 +156,12 @@ function Dashboard({ session }: { session: Session }) {
           <button className="tab" role="tab" aria-selected={tab === "resources"} onClick={() => setTab("resources")}>
             Study resources
           </button>
+          <button className="tab" role="tab" aria-selected={tab === "results"} onClick={() => setTab("results")}>
+            Student results
+          </button>
+          <button className="tab" role="tab" aria-selected={tab === "tutors"} onClick={() => setTab("tutors")}>
+            Tutors
+          </button>
           <button className="tab" role="tab" aria-selected={tab === "contact"} onClick={() => setTab("contact")}>
             Contact and social
           </button>
@@ -163,6 +171,8 @@ function Dashboard({ session }: { session: Session }) {
         </div>
         {tab === "posts" && <PostsAdmin />}
         {tab === "resources" && <ResourcesAdmin />}
+        {tab === "results" && <ResultsAdmin />}
+        {tab === "tutors" && <TutorsAdmin />}
         {tab === "contact" && <ContactSettings />}
         {tab === "enquiries" && <Enquiries />}
       </main>
@@ -282,6 +292,16 @@ function Enquiries() {
     load();
   }
 
+  // The quote form adds a line like "Attachment: <id>/<file name>" when a student attaches a file.
+  const attachmentOf = (message: string) => message.match(/^Attachment: ([0-9a-f-]{36}\/\S+)$/m)?.[1] ?? null;
+
+  async function openAttachment(path: string) {
+    const { data, error } = await supabase.storage.from("inquiry-files").createSignedUrl(path, 300);
+    if (error || !data) return setError("Could not open the attachment. Check that 003_results_tutors_files.sql has been run.");
+    setError("");
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div className="stack" style={{ maxWidth: 720, gap: 16 }}>
       <h2 style={{ margin: 0, fontFamily: "var(--display)", fontSize: 24 }}>Enquiries</h2>
@@ -295,7 +315,12 @@ function Enquiries() {
           </div>
           <div className="hint">{i.topic}</div>
           <p>{i.message}</p>
-          <div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {attachmentOf(i.message) && (
+              <button className="btn btn-dark" style={{ minHeight: 40, padding: "0 16px", fontSize: 14 }} onClick={() => openAttachment(attachmentOf(i.message)!)}>
+                Open attached file
+              </button>
+            )}
             <button className="btn btn-line" style={{ minHeight: 40, padding: "0 16px", fontSize: 14 }} onClick={() => toggle(i)}>
               {i.handled ? "Mark as new" : "Mark as handled"}
             </button>

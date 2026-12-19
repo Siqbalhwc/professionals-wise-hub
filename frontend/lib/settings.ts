@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phone: "+966 56 718 7889",
   whatsapp: "+966 56 718 7889",
   email: "",
-  hours: "",
+  hours: "Online sessions by appointment",
   linkedin: "",
   instagram: "",
   facebook: "",
@@ -34,7 +34,10 @@ export async function getSettings(): Promise<SiteSettings> {
       .eq("id", 1)
       .maybeSingle();
     if (error || !data) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...(data as unknown as Partial<SiteSettings>) };
+    const merged = { ...DEFAULT_SETTINGS, ...(data as unknown as Partial<SiteSettings>) };
+    // An empty hours box in the admin portal falls back to the neutral default, so the bar is never blank.
+    if (!merged.hours || !merged.hours.trim()) merged.hours = DEFAULT_SETTINGS.hours;
+    return merged;
   } catch {
     return DEFAULT_SETTINGS;
   }

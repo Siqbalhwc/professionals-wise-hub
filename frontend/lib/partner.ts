@@ -10,6 +10,10 @@ export const PARTNER = {
   whatsapp: "https://wa.me/923716853677",
   email: "shahid@oneaccountsbysiqbal.com",
   pagePath: "/partners/one-accounts",
+  /** Logo file in frontend/public. Replace the file (same name) with your real logo. */
+  logo: "/oneaccounts-logo.svg",
+  /** One short line for the small card on the home page. */
+  blurb: "Cloud accounting software for NGOs, property managers and trading businesses. One ledger where every figure opens to the document behind it.",
 };
 
 /** Prices are in Pakistani rupees per month, as listed on oneaccountsbysiqbal.com/pricing. Check there before quoting. */

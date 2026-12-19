@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { MAX_INQUIRY_FILE_MB, uploadInquiryFile } from "@/lib/upload";
 
 const SERVICES = [
   "Assignment guidance",
@@ -36,11 +37,14 @@ export default function ContactForm() {
     const deadline = String(data.get("deadline") || "");
     const note = String(data.get("message") || "").trim();
 
+    const file = data.get("attachment") as File | null;
+    const hasFile = !!file && file.size > 0;
+
     const payload = {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       topic: String(data.get("topic") || ""),
-      message: `Country: ${country}\nCourse or software: ${course}\nDeadline: ${deadline}\n\n${note}`.slice(0, 5000),
+      message: `Country: ${country}\nCourse or software: ${course}\nDeadline: ${deadline}\n\n${note}`.slice(0, 4800),
     };
     if (!payload.name || !payload.email || !note) {
       setStatus({ kind: "error", text: "Please fill in your name, email and a short description." });
@@ -49,6 +53,15 @@ export default function ContactForm() {
 
     setStatus({ kind: "sending" });
     try {
+      if (hasFile) {
+        try {
+          const path = await uploadInquiryFile(file as File);
+          payload.message += `\n\nAttachment: ${path}`;
+        } catch (err) {
+          setStatus({ kind: "error", text: (err as Error).message });
+          return;
+        }
+      }
       const api = process.env.NEXT_PUBLIC_API_BASE_URL;
       if (api) {
         const res = await fetch(`${api.replace(/\/$/, "")}/inquiries`, {
@@ -118,6 +131,17 @@ export default function ContactForm() {
           required
         />
       </div>
+      <div className="field">
+        <label htmlFor="c-file">Syllabus or marking guide (optional)</label>
+        <input
+          id="c-file"
+          name="attachment"
+          type="file"
+          accept=".pdf,.docx,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.webp"
+          style={{ height: "auto", padding: 10 }}
+        />
+        <span className="hint">PDF, Word, Excel or image, up to {MAX_INQUIRY_FILE_MB} MB. Only you and our team can open it.</span>
+      </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="c-site">Leave this field empty</label>
         <input id="c-site" name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -126,7 +150,7 @@ export default function ContactForm() {
         {status.kind === "sending" ? "Sending..." : "Get a free quote"}
       </button>
       <p className="hint" style={{ margin: 0 }}>
-        Please do not include passwords or account numbers. We never need your student login.
+        Please do not include passwords, account numbers or files that show them. We never need your student login.
       </p>
       {status.kind === "ok" && (
         <div className="msg-ok" role="status">

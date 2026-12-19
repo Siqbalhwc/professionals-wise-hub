@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { FaqList, JsonLd } from "@/components/Seo";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { formatDate, getPosts, getResources } from "@/lib/content";
+import { formatDate, getPosts, getResources, getSiteCounts, getStudentResults, getTutors, resourcePath } from "@/lib/content";
 import { kindLabel } from "@/components/ResourceCard";
 import { digitsOnly, getSettings } from "@/lib/settings";
 import { SERVICES } from "@/lib/services";
-import { PARTNER, PARTNER_FACTS, PARTNER_MODULES, PARTNER_NOTE, PARTNER_PLANS } from "@/lib/partner";
+import { PARTNER } from "@/lib/partner";
+import { ResultsSection } from "@/components/ResultsSection";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { BENEFITS, CATCH_UP, HOME_FAQS, PRICING_ROWS, REGIONS, SAFE_STEPS, STUDENT_SERVICES, SUBJECTS, TOOLS_TABLE, UNIVERSITIES } from "@/lib/study";
+import { BENEFITS, CATCH_UP, HOME_FAQS, MATCH_STEPS, PAYMENT_STEPS, PRICING_ROWS, REGIONS, SAFE_STEPS, STUDENT_SERVICES, SUBJECTS, TOOLS_TABLE, UNIVERSITIES } from "@/lib/study";
 
 export const revalidate = 30;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -31,9 +32,20 @@ const DO = ["Explain concepts and methods", "Work through similar examples", "He
 const DONT = ["Write work for you to submit", "Take classes, quizzes or exams for you", "Ask for your student login", "Promise a grade", "Help avoid plagiarism or proctoring checks"];
 
 export default async function Home() {
-  const [s, resources, posts] = await Promise.all([getSettings(), getResources(4), getPosts(3)]);
+  const [s, resources, posts, results, tutors, counts] = await Promise.all([getSettings(), getResources(4), getPosts(3), getStudentResults(12), getTutors(), getSiteCounts()]);
   const waHref = digitsOnly(s.whatsapp) ? `https://wa.me/${digitsOnly(s.whatsapp)}` : undefined;
   const socials = [s.linkedin, s.instagram, s.facebook, s.youtube].filter((u) => u.trim() !== "");
+
+  // Every number below is real: counts of what exists on this site. Items from the database appear only when there is at least one.
+  const stats: [number, string][] = [
+    [STUDENT_SERVICES.length, "Student services"],
+    [SUBJECTS.length, "Subject areas"],
+    [UNIVERSITIES.length, "Universities with course pages"],
+  ];
+  if (counts.resources > 0) stats.push([counts.resources, "Free study resources"]);
+  if (counts.guides > 0) stats.push([counts.guides, "Study guides to read"]);
+  if (counts.results > 0) stats.push([counts.results, "Student results shared"]);
+  if (stats.length === 3) stats.push([REGIONS.length, "Regions: Canada, USA, Europe"]);
 
   return (
     <>
@@ -58,6 +70,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="ledger-wrap">
+              <img className="illus hero-illus" src="/illustrations/hero-tutoring.svg" width={560} height={320} alt="A tutor and a student in an online session beside a rising bar chart and an open book" />
               <div className="library light">
                 <div className="library-head">Popular course help</div>
                 {UNIVERSITIES.filter((u) => ["mcgill-university", "university-of-toronto", "uc-berkeley", "new-york-university"].includes(u.slug)).map((u) => (
@@ -71,6 +84,18 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="stats-band" aria-label="Our student support at a glance">
+          <div className="wrap">
+            <div className="stats">
+              {stats.map(([n, label]) => (
+                <div className="stat" key={label}><b>{n}</b><span>{label}</span></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <ResultsSection results={results} />
+
         <section id="services" className="desks">
           <div className="wrap section stack" style={{ gap: 32 }}>
             <div className="stack" style={{ maxWidth: 760 }}>
@@ -81,46 +106,6 @@ export default async function Home() {
               {STUDENT_SERVICES.map((x) => (
                 <a className="card service-card" href={`/services/${x.slug}`} key={x.slug}><h3>{x.name}</h3><p>{x.summary}</p><span className="more">Learn more</span></a>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="software" className="software-band">
-          <div className="wrap section stack" style={{ gap: 28 }}>
-            <div className="stack" style={{ maxWidth: 780 }}>
-              <span className="eyebrow">Accounting software for your business</span>
-              <h2 className="h2">OneAccounts: cloud accounting software for NGOs, property managers and traders</h2>
-              <p className="lead">{PARTNER.tagline} One cloud ledger where every figure opens to the document behind it. Built and run by the owner of Professionals Wise Hub.</p>
-            </div>
-            <div className="grid-cards">
-              {PARTNER_MODULES.slice(0, 3).map((m) => (
-                <article className="card" key={m.title}><h3>{m.title}</h3><ul className="check-list">{m.points.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul></article>
-              ))}
-            </div>
-            <div className="table-wrap">
-              <table>
-                <thead><tr><th>Plan</th><th>Price per month</th><th>Billed</th></tr></thead>
-                <tbody>{PARTNER_PLANS.map((x) => <tr key={x.name}><td><b>{x.name}</b></td><td>Rs {x.price.toLocaleString("en-US")}</td><td>{x.unit}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <ul className="ticks">{PARTNER_FACTS.map((t) => <li key={t}>{t}</li>)}</ul>
-            <p className="hint">{PARTNER_NOTE}</p>
-            <div className="actions">
-              <a className="btn btn-dark" href={PARTNER.trial} target="_blank" rel="noopener noreferrer">Start a free trial</a>
-              <a className="btn btn-line" href={PARTNER.pagePath}>See all features</a>
-              <a className="btn btn-line" href={PARTNER.site} target="_blank" rel="noopener noreferrer">Visit oneaccountsbysiqbal.com</a>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="wrap section stack" style={{ gap: 28 }}>
-            <h2 className="h2">Our student support at a glance</h2>
-            <div className="stats">
-              <div className="stat"><b>{STUDENT_SERVICES.length}</b><span>Student services</span></div>
-              <div className="stat"><b>{SUBJECTS.length}</b><span>Subject areas</span></div>
-              <div className="stat"><b>{UNIVERSITIES.length}</b><span>Universities with course pages</span></div>
-              <div className="stat"><b>{REGIONS.length}</b><span>Regions: Canada, USA, Europe</span></div>
             </div>
           </div>
         </section>
@@ -156,17 +141,39 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="payment" className="payment">
+          <div className="wrap section stack" style={{ gap: 32 }}>
+            <div className="split">
+              <div className="stack" style={{ gap: 16, maxWidth: 620 }}>
+                <span className="eyebrow">Payment</span>
+                <h2 className="h2">How payment works</h2>
+                <p className="lead">You always know what you are paying for before you pay. No hidden steps.</p>
+                <div className="actions"><a href="#contact" className="btn btn-dark">Get my free quote</a></div>
+              </div>
+              <img className="illus" src="/illustrations/payment.svg" width={420} height={300} alt="A written quote, a payment card and a receipt with a check mark" loading="lazy" />
+            </div>
+            <div className="grid-cards grid-4">
+              {PAYMENT_STEPS.map((x, i) => (
+                <article className="step" key={x.title}><b>STEP {i + 1}</b><h3>{x.title}</h3><p>{x.text}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="desks">
-          <div className="wrap section stack" style={{ gap: 24, maxWidth: 900 }}>
-            <h2 className="h2">Can I get online help with my assignment?</h2>
-            <p className="lead">Yes. Online help means a tutor explains the task and the method, and you complete your own work. This is how students learn the material and still hand in work that is theirs.</p>
-            <h3 className="card-h">What is included in our assignment help</h3>
-            <ul className="check-list">
-              <li>Breaking down the question and marking guide</li>
-              <li>A plan to your deadline</li>
-              <li>Worked examples similar to your task</li>
-              <li>Feedback on your own draft</li>
-            </ul>
+          <div className="wrap section split">
+            <div className="stack" style={{ gap: 24, maxWidth: 620 }}>
+              <h2 className="h2">Can I get online help with my assignment?</h2>
+              <p className="lead">Yes. Online help means a tutor explains the task and the method, and you complete your own work. This is how students learn the material and still hand in work that is theirs.</p>
+              <h3 className="card-h">What is included in our assignment help</h3>
+              <ul className="check-list">
+                <li>Breaking down the question and marking guide</li>
+                <li>A plan to your deadline</li>
+                <li>Worked examples similar to your task</li>
+                <li>Feedback on your own draft</li>
+              </ul>
+            </div>
+            <img className="illus" src="/illustrations/guidance.svg" width={420} height={300} alt="A checklist that breaks an assignment into clear steps" loading="lazy" />
           </div>
         </section>
 
@@ -210,9 +217,43 @@ export default async function Home() {
           </div>
         </section>
 
-        <section>
+        <section id="tutors">
+          <div className="wrap section stack" style={{ gap: 32 }}>
+            <div className="split">
+              <div className="stack" style={{ gap: 16, maxWidth: 620 }}>
+                <span className="eyebrow">Your guide</span>
+                <h2 className="h2">Who teaches you</h2>
+                <p className="lead">Sessions are one-to-one and online. Here is how we match you with the right guide.</p>
+                <ol className="numbered">
+                  {MATCH_STEPS.map((x) => <li key={x.title}><b>{x.title}.</b> {x.text}</li>)}
+                </ol>
+              </div>
+              <img className="illus" src="/illustrations/matching.svg" width={420} height={300} alt="A student and a guide connected through a course outline" loading="lazy" />
+            </div>
+            {tutors.length > 0 && (
+              <div className="grid-cards">
+                {tutors.map((t) => (
+                  <article className="card tutor-card" key={t.id}>
+                    <div className="tutor-head">
+                      {t.photo_url ? <img src={t.photo_url} alt={t.name} width={72} height={72} loading="lazy" /> : <span className="avatar" aria-hidden="true">{t.name.trim().charAt(0).toUpperCase()}</span>}
+                      <div><h3>{t.name}</h3>{t.role && <span className="kind">{t.role}</span>}</div>
+                    </div>
+                    {t.subjects && <p><b>Teaches:</b> {t.subjects}</p>}
+                    {t.bio && <p>{t.bio}</p>}
+                    {t.credentials && <ul className="check-list">{t.credentials.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => <li key={l}>{l}</li>)}</ul>}
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="desks">
           <div className="wrap section stack" style={{ gap: 36, maxWidth: 960 }}>
-            <h2 className="h2">Getting online academic help safely</h2>
+            <div className="split split-tight">
+              <h2 className="h2">Getting online academic help safely</h2>
+              <img className="illus illus-sm" src="/illustrations/integrity.svg" width={420} height={300} alt="A shield with a check mark between a notebook and a draft" loading="lazy" />
+            </div>
             <div className="stack" style={{ gap: 12 }}>
               <h3 className="card-h">Is it safe to get help with my coursework?</h3>
               <p className="lead">It is safe when the help is teaching and feedback and the submitted work is yours. Using someone else to write work or sit tests breaks the rules of almost every university and can lead to a failed course or expulsion. <a href="/academic-integrity">Read our academic integrity policy.</a></p>
@@ -253,14 +294,17 @@ export default async function Home() {
                 <a href="/blog" className="btn btn-ghost">Read study guides</a>
               </div>
             </div>
-            <div className="library">
-              <div className="library-head">Study library</div>
-              {resources.length > 0 ? resources.map((r) => (
-                <a className="lib-item lib-link" href="/study" key={r.id}>
-                  <div><small>{kindLabel(r.kind)}</small><span style={{ fontWeight: 600 }}>{r.title}</span></div>
-                  <span className="soon">Open</span>
-                </a>
-              )) : <div className="lib-item"><div><span style={{ fontWeight: 600 }}>New material is being added.</span></div></div>}
+            <div className="study-side">
+              <div className="library">
+                <div className="library-head">Study library</div>
+                {resources.length > 0 ? resources.map((r) => (
+                  <a className="lib-item lib-link" href={resourcePath(r)} key={r.id}>
+                    <div><small>{kindLabel(r.kind)}</small><span style={{ fontWeight: 600 }}>{r.title}</span></div>
+                    <span className="soon">Open</span>
+                  </a>
+                )) : <div className="lib-item"><div><span style={{ fontWeight: 600 }}>New material is being added.</span></div></div>}
+              </div>
+              <img className="illus" src="/illustrations/study-hub.svg" width={420} height={300} alt="Stacked books, a video lesson and a PDF note from the free study library" loading="lazy" />
             </div>
           </div>
         </section>
@@ -280,6 +324,19 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        <section className="software-mini" aria-label="Accounting software for businesses">
+          <div className="wrap">
+            <div className="mini-card">
+              <img src={PARTNER.logo} width={208} height={51} alt="OneAccounts by Siqbal logo" loading="lazy" />
+              <p>{PARTNER.blurb}</p>
+              <div className="actions" style={{ paddingTop: 0 }}>
+                <a className="btn btn-line btn-sm" href={PARTNER.pagePath}>Learn more</a>
+                <a className="btn btn-dark btn-sm" href={PARTNER.trial} target="_blank" rel="noopener noreferrer">Free trial</a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section id="faq">
           <div className="wrap section stack" style={{ gap: 28, maxWidth: 860 }}>

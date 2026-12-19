@@ -1,7 +1,7 @@
 import { Brand } from "./Logo";
 import NavMenu from "./NavMenu";
 import { OTHER_SITES } from "@/lib/partner";
-import type { SiteSettings } from "@/lib/settings";
+import { digitsOnly, type SiteSettings } from "@/lib/settings";
 import { REGIONS, STUDENT_SERVICES, SUBJECTS, UNIVERSITIES } from "@/lib/study";
 
 function hostLabel(u: string) {
@@ -14,7 +14,10 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
       <div className="topbar">
         <div className="wrap">
           <span>Online study guidance for students in Canada, the United States and Europe</span>
-          {settings.phone && <span className="mono">{settings.phone}</span>}
+          <span className="topbar-right">
+            {settings.hours && <span>{settings.hours}</span>}
+            {settings.phone && <span className="mono">{settings.phone}</span>}
+          </span>
         </div>
       </div>
       <header className="header">
@@ -61,8 +64,22 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
   );
 }
 
+/** Fixed bar at the bottom of the screen on phones: call, WhatsApp and free quote are always one tap away. */
+function MobileBar({ settings }: { settings: SiteSettings }) {
+  const tel = digitsOnly(settings.phone);
+  const wa = digitsOnly(settings.whatsapp);
+  return (
+    <nav className="mobile-bar" aria-label="Quick contact">
+      {tel && <a href={`tel:+${tel}`}>Call</a>}
+      {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+      <a href="/#contact" className="mb-quote">Free quote</a>
+    </nav>
+  );
+}
+
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   return (
+    <>
     <footer className="footer">
       <div className="wrap">
         <div className="footer-top">
@@ -85,7 +102,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div className="footer-bottom">
           <div className="line">
             <span>© {new Date().getFullYear()} Professionals Wise Hub. Expertise. Solutions. Knowledge.</span>
-            {settings.phone && <span className="mono">{settings.phone}</span>}
+            <span className="topbar-right">
+              {settings.hours && <span>Open hours: {settings.hours}</span>}
+              {settings.phone && <span className="mono">{settings.phone}</span>}
+            </span>
           </div>
           <span>
             We provide tutoring and study guidance, and bookkeeping support for businesses. We do not write work for submission or take classes or exams for students. We are not affiliated with any university. We do not provide licensed tax, audit or legal services.
@@ -93,5 +113,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
     </footer>
+    <MobileBar settings={settings} />
+    </>
   );
 }
