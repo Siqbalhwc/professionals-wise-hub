@@ -11,3 +11,5 @@ venv/
 !.env.local.example
 *.pyc
 .DS_Store
+
+*.tsbuildinfo
