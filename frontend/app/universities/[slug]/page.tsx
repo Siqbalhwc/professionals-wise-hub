@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { Crumbs, FaqList, QuoteBox } from "@/components/Seo";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getSettings } from "@/lib/settings";
-import { INTEGRITY_FAQ, SUBJECTS, UNIVERSITIES } from "@/lib/study";
+import { UNIVERSITIES } from "@/lib/study";
+import { fill, splitList } from "@/lib/text/merge";
+import { GLOBAL, UNIVERSITIES_INDEX } from "@/lib/text/pages";
+import { getCatalog, getText } from "@/lib/text/server";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -12,46 +15,42 @@ export const generateStaticParams = () => UNIVERSITIES.map((u) => ({ slug: u.slu
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const u = UNIVERSITIES.find((x) => x.slug === slug);
+  const u = (await getCatalog()).universities.find((x) => x.slug === slug);
   if (!u) return {};
-  const codes = u.courses.map((k) => k.code);
-  return {
-    title: { absolute: `${u.short} Tutor: ${codes[0]} Help | Wise Hub` },
-    description: `Independent tutoring and assignment guidance for ${u.short} students: ${codes.slice(0, 3).join(", ")}. Online, one-to-one. Free quote.`,
-    keywords: [`${u.short} tutor`, ...u.courses.flatMap((k) => [`${k.code} help`, `${u.short} ${k.code}`])],
-    alternates: { canonical: `/universities/${u.slug}` },
-  };
+  return { title: { absolute: u.metaTitle }, description: u.metaDescription, keywords: splitList(u.keywords), alternates: { canonical: `/universities/${u.slug}` } };
 }
 
 export default async function UniversityPage({ params }: Props) {
   const { slug } = await params;
-  const u = UNIVERSITIES.find((x) => x.slug === slug);
+  const { universities, subjects } = await getCatalog();
+  const [t, g] = await Promise.all([getText("universities-index", UNIVERSITIES_INDEX), getText("global", GLOBAL)]);
+  const u = universities.find((x) => x.slug === slug);
   if (!u) notFound();
   const settings = await getSettings();
   return (
     <>
       <SiteHeader settings={settings} />
       <main className="wrap section stack" style={{ gap: 28 }}>
-        <Crumbs items={[["Universities", "/universities"], [u.short, `/universities/${u.slug}`]]} />
-        <h1 className="h2">Tutoring and assignment guidance for {u.short} students</h1>
-        <p className="lead" style={{ maxWidth: 720 }}>One-to-one online help with courses at {u.name} ({u.city}). We follow your course outline and you do your own graded work.</p>
+        <Crumbs items={[[g.menu.universities, "/universities"], [u.short, `/universities/${u.slug}`]]} />
+        <h1 className="h2">{u.heading}</h1>
+        <p className="lead" style={{ maxWidth: 720 }}>{u.intro}</p>
         <div className="grid-cards">
-          {u.courses.map((k) => {
-            const s = SUBJECTS.find((x) => x.slug === k.subject)!;
+          {u.courses.map((k, i) => {
+            const s = subjects.find((x) => x.slug === k.subject)!;
             return (
-              <article className="card" key={k.code}>
+              <article className="card" key={i}>
                 <span className="kind">{k.code}</span>
                 <h2 className="card-h">{k.title}</h2>
-                <p>Help with topics such as {s.topics.slice(0, 3).join(", ").toLowerCase()}. Your own course outline decides what we cover.</p>
-                <a href={`/subjects/${s.slug}`} style={{ fontWeight: 600 }}>{s.name} help</a>
+                <p>{fill(t.courseCardText, { topics: s.topics.slice(0, 3).join(", ").toLowerCase() })}</p>
+                <a href={`/subjects/${s.slug}`} style={{ fontWeight: 600 }}>{fill(t.subjectLink, { name: s.name })}</a>
               </article>
             );
           })}
         </div>
         <p className="hint">
-          Professionals Wise Hub is independent and is not affiliated with or endorsed by {u.name}. Course codes and titles can change; check the <a href={u.source} target="_blank" rel="noopener noreferrer">university's course page</a>.
+          {fill(t.independence, { university: u.name })} <a href={u.source} target="_blank" rel="noopener noreferrer">{t.sourceLink}</a>.
         </p>
-        <FaqList faqs={[INTEGRITY_FAQ, { q: `Is my course not listed for ${u.short}?`, a: "Send the course code and outline and we will tell you whether we can help." }]} />
+        <FaqList faqs={[g.integrityQuestion, { q: fill(t.notListedQuestion, { university: u.short }), a: t.notListedAnswer }]} />
         <QuoteBox />
       </main>
       <SiteFooter settings={settings} />

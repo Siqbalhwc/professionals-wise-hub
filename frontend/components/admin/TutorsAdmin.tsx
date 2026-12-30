@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import EditRow from "@/components/admin/EditRow";
 import { uploadMedia } from "@/lib/upload";
 import type { Tutor } from "@/lib/content";
 
@@ -122,6 +123,13 @@ export default function TutorsAdmin() {
               <span>{t.role}</span>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <EditRow table="tutors" row={t} onSaved={load} fields={[
+                { key: "name", label: "Name", required: true, max: 80 },
+                { key: "role", label: "Title", max: 120 },
+                { key: "subjects", label: "Subjects taught", max: 300 },
+                { key: "bio", label: "Short bio", long: true, max: 1200 },
+                { key: "credentials", label: "Qualifications and experience", long: true, max: 1200 },
+              ]} />
               <button className="btn btn-line btn-sm" onClick={() => togglePublished(t)}>{t.published ? "Hide from site" : "Show on site"}</button>
               <button className="btn btn-line btn-sm" onClick={() => remove(t)}>Delete</button>
             </div>

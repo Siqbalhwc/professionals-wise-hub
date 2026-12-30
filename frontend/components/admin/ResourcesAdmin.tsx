@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import EditRow from "@/components/admin/EditRow";
 import { MAX_UPLOAD_MB, uploadMedia } from "@/lib/upload";
 import type { Resource } from "@/lib/content";
 import { kindLabel } from "@/components/ResourceCard";
@@ -159,6 +160,12 @@ export default function ResourcesAdmin() {
               <span>{kindLabel(r.kind)}{r.subject ? ` · ${r.subject}` : ""}</span>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <EditRow table="resources" row={r} onSaved={load} fields={[
+                { key: "title", label: "Title", required: true, max: 200 },
+                { key: "subject", label: "Subject", max: 120 },
+                { key: "description", label: "Short description", long: true, max: 600 },
+                ...(r.kind === "text" ? [{ key: "body", label: "Notes text", long: true, required: true }] : []),
+              ]} />
               <button className="btn btn-line btn-sm" onClick={() => togglePublished(r)}>{r.published ? "Hide from site" : "Show on site"}</button>
               <button className="btn btn-line btn-sm" onClick={() => remove(r)}>Delete</button>
             </div>

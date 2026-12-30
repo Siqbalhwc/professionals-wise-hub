@@ -18,7 +18,9 @@ export function resourceYoutubeId(r: Resource): string | null {
   return r.kind === "video" && r.external_url ? youtubeId(r.external_url) : null;
 }
 
-export function ResourceCard({ r }: { r: Resource }) {
+type CardLabels = { openPdf: string; openLink: string; watchVideo: string; watchHere: string; readNotes: string };
+
+export function ResourceCard({ r, labels }: { r: Resource; labels: CardLabels }) {
   const yt = resourceYoutubeId(r);
   const href = r.file_url || r.external_url;
   const page = resourcePath(r);
@@ -44,21 +46,21 @@ export function ResourceCard({ r }: { r: Resource }) {
       )}
       {r.kind === "image" && r.file_url && <img className="media" src={r.file_url} alt={r.title} loading="lazy" />}
 
-      {yt && <a className="btn btn-dark btn-sm" href={page}>Watch on this site</a>}
-      {r.kind === "text" && r.body && <a className="btn btn-dark btn-sm" href={page}>Read the notes</a>}
+      {yt && <a className="btn btn-dark btn-sm" href={page}>{labels.watchHere}</a>}
+      {r.kind === "text" && r.body && <a className="btn btn-dark btn-sm" href={page}>{labels.readNotes}</a>}
       {r.kind === "pdf" && href && (
         <a className="btn btn-dark btn-sm" href={href} target="_blank" rel="noopener noreferrer">
-          Open the PDF
+          {labels.openPdf}
         </a>
       )}
       {r.kind === "link" && href && (
         <a className="btn btn-dark btn-sm" href={href} target="_blank" rel="noopener noreferrer">
-          Open the link
+          {labels.openLink}
         </a>
       )}
       {r.kind === "video" && !yt && r.external_url && !r.file_url && (
         <a className="btn btn-dark btn-sm" href={r.external_url} target="_blank" rel="noopener noreferrer">
-          Watch the video
+          {labels.watchVideo}
         </a>
       )}
     </article>

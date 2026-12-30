@@ -1,12 +1,15 @@
 import { SITE_URL } from "@/lib/site";
 import type { Faq } from "@/lib/study";
+import { GLOBAL } from "@/lib/text/pages";
+import { getText } from "@/lib/text/server";
 
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-export function Crumbs({ items }: { items: [string, string][] }) {
-  const all: [string, string][] = [["Home", "/"], ...items];
+export async function Crumbs({ items }: { items: [string, string][] }) {
+  const t = await getText("global", GLOBAL);
+  const all: [string, string][] = [[t.breadcrumbHome, "/"], ...items];
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: all.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` })) }} />
@@ -25,7 +28,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <div className="faq">
         {faqs.map((f) => (
-          <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+          <details key={f.q + f.a}><summary>{f.q}</summary><p>{f.a}</p></details>
         ))}
       </div>
     </>
@@ -61,12 +64,13 @@ export function FaqGrid({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-export function QuoteBox({ title = "Get a free quote", text = "Send your course code, task and deadline. We reply with how we can help and the price." }: { title?: string; text?: string }) {
+export async function QuoteBox({ title, text }: { title?: string; text?: string }) {
+  const t = (await getText("global", GLOBAL)).quoteBox;
   return (
     <div className="cta-box">
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <a className="btn btn-dark" href="/#contact">Get a free quote</a>
+      <h2>{title ?? t.title}</h2>
+      <p>{text ?? t.text}</p>
+      <a className="btn btn-dark" href="/#contact">{t.button}</a>
     </div>
   );
 }

@@ -5,6 +5,9 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { formatDate, getPost } from "@/lib/content";
 import { getSettings } from "@/lib/settings";
 import { wordCount } from "@/lib/seo";
+import { fill } from "@/lib/text/merge";
+import { BLOG_PAGE, GLOBAL } from "@/lib/text/pages";
+import { getText } from "@/lib/text/server";
 
 export const revalidate = 30;
 
@@ -35,6 +38,7 @@ export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const [settings, post] = await Promise.all([getSettings(), getPost(slug)]);
   if (!post) notFound();
+  const [t, g] = await Promise.all([getText("blog", BLOG_PAGE), getText("global", GLOBAL)]);
 
   const minutes = Math.max(1, Math.round(wordCount(post.body) / 200));
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://professionalswisehub.com";
@@ -59,13 +63,13 @@ export default async function PostPage({ params }: Props) {
       <main>
         <article className="wrap article">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a> / <a href="/blog">Blog</a>
+            <a href="/">{g.breadcrumbHome}</a> / <a href="/blog">{t.eyebrow}</a>
           </nav>
           <header className="stack" style={{ gap: 14 }}>
             {post.category && <span className="eyebrow">{post.category}</span>}
             <h1 className="article-title">{post.title}</h1>
             <p className="hint">
-              {formatDate(post.published_at)} · {minutes} min read
+              {formatDate(post.published_at)} · {fill(t.minutes, { n: minutes })}
             </p>
           </header>
           {post.cover_url && <img className="cover" src={post.cover_url} alt="" />}
@@ -78,9 +82,9 @@ export default async function PostPage({ params }: Props) {
             </div>
           )}
           <aside className="cta-box">
-            <h2>Need help with this?</h2>
-            <p>Tell us what you are working on and we will reply with the next step.</p>
-            <a className="btn btn-dark" href="/#contact">Book a consultation</a>
+            <h2>{t.ctaHeading}</h2>
+            <p>{t.ctaText}</p>
+            <a className="btn btn-dark" href="/#contact">{t.ctaButton}</a>
           </aside>
         </article>
       </main>

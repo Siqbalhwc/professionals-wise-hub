@@ -3,25 +3,12 @@
 import { FormEvent, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { MAX_INQUIRY_FILE_MB, uploadInquiryFile } from "@/lib/upload";
-
-const SERVICES = [
-  "Assignment guidance",
-  "Research paper or essay guidance",
-  "One-to-one tutoring",
-  "Exam preparation",
-  "Academic consultation",
-  "Excel, Power BI or SQL project guidance",
-  "Accounting data entry",
-  "Bookkeeping cleanup and accounting fixes",
-  "Monthly bookkeeping",
-  "Accounting software setup",
-  "Something else",
-];
-const COUNTRIES = ["Canada", "United States", "Europe", "Other"];
+import { fill } from "@/lib/text/merge";
+import type { CONTACT_FORM } from "@/lib/text/pages";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok" } | { kind: "error"; text: string };
 
-export default function ContactForm() {
+export default function ContactForm({ text }: { text: typeof CONTACT_FORM }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -47,7 +34,7 @@ export default function ContactForm() {
       message: `Country: ${country}\nCourse or software: ${course}\nDeadline: ${deadline}\n\n${note}`.slice(0, 4800),
     };
     if (!payload.name || !payload.email || !note) {
-      setStatus({ kind: "error", text: "Please fill in your name, email and a short description." });
+      setStatus({ kind: "error", text: text.missing });
       return;
     }
 
@@ -79,7 +66,7 @@ export default function ContactForm() {
     } catch {
       setStatus({
         kind: "error",
-        text: "We could not send your message. Please try again, or call or WhatsApp us.",
+        text: text.failure,
       });
     }
   }
@@ -88,55 +75,55 @@ export default function ContactForm() {
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="field-pair">
         <div className="field">
-          <label htmlFor="c-name">Your name</label>
+          <label htmlFor="c-name">{text.nameLabel}</label>
           <input id="c-name" name="name" type="text" autoComplete="name" maxLength={120} required />
         </div>
         <div className="field">
-          <label htmlFor="c-email">Email</label>
+          <label htmlFor="c-email">{text.emailLabel}</label>
           <input id="c-email" name="email" type="email" autoComplete="email" maxLength={200} required />
         </div>
       </div>
       <div className="field-pair">
         <div className="field">
-          <label htmlFor="c-topic">What do you need?</label>
-          <select id="c-topic" name="topic" defaultValue={SERVICES[0]}>
-            {SERVICES.map((t) => (
-              <option key={t}>{t}</option>
+          <label htmlFor="c-topic">{text.needLabel}</label>
+          <select id="c-topic" name="topic" defaultValue={text.needOptions[0]}>
+            {text.needOptions.map((t, i) => (
+              <option key={i}>{t}</option>
             ))}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="c-country">Your country</label>
-          <select id="c-country" name="country" defaultValue={COUNTRIES[0]}>
-            {COUNTRIES.map((t) => (
-              <option key={t}>{t}</option>
+          <label htmlFor="c-country">{text.countryLabel}</label>
+          <select id="c-country" name="country" defaultValue={text.countryOptions[0]}>
+            {text.countryOptions.map((t, i) => (
+              <option key={i}>{t}</option>
             ))}
           </select>
         </div>
       </div>
       <div className="field-pair">
         <div className="field">
-          <label htmlFor="c-course">University and course code, or software</label>
-          <input id="c-course" name="course" type="text" maxLength={150} placeholder="For example: McGill MGCR 211, or Xero" />
+          <label htmlFor="c-course">{text.courseLabel}</label>
+          <input id="c-course" name="course" type="text" maxLength={150} placeholder={text.courseExample} />
         </div>
         <div className="field">
-          <label htmlFor="c-deadline">Deadline (optional)</label>
+          <label htmlFor="c-deadline">{text.deadlineLabel}</label>
           <input id="c-deadline" name="deadline" type="date" />
         </div>
       </div>
       <div className="field">
-        <label htmlFor="c-msg">What do you need help with?</label>
+        <label htmlFor="c-msg">{text.messageLabel}</label>
         <textarea
           id="c-msg"
           name="message"
           rows={3}
           maxLength={4500}
-          placeholder="For example: I do not understand cash flow statements and my assignment is due next week."
+          placeholder={text.messageExample}
           required
         />
       </div>
       <div className="field">
-        <label htmlFor="c-file">Syllabus or marking guide (optional)</label>
+        <label htmlFor="c-file">{text.fileLabel}</label>
         <input
           id="c-file"
           name="attachment"
@@ -144,21 +131,21 @@ export default function ContactForm() {
           accept=".pdf,.docx,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.webp"
           style={{ height: "auto", padding: 10 }}
         />
-        <span className="hint">PDF, Word, Excel or image, up to {MAX_INQUIRY_FILE_MB} MB. Only you and our team can open it.</span>
+        <span className="hint">{fill(text.fileNote, { size: MAX_INQUIRY_FILE_MB })}</span>
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="c-site">Leave this field empty</label>
         <input id="c-site" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <button className="btn btn-dark" type="submit" disabled={status.kind === "sending"}>
-        {status.kind === "sending" ? "Sending..." : "Get a free quote"}
+        {status.kind === "sending" ? text.sending : text.button}
       </button>
       <p className="hint" style={{ margin: 0 }}>
-        Please do not include passwords, account numbers or files that show them. We never need your student login.
+        {text.safetyNote}
       </p>
       {status.kind === "ok" && (
         <div className="msg-ok" role="status">
-          Thank you. Your message has been sent and we will reply soon.
+          {text.success}
         </div>
       )}
       {status.kind === "error" && (

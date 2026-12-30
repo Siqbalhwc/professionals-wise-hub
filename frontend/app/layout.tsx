@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { splitList } from "@/lib/text/merge";
+import { GLOBAL } from "@/lib/text/pages";
+import { getText } from "@/lib/text/server";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://professionalswisehub.com";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Assignment Help & Online Tutoring | Professionals Wise Hub",
-    template: "%s | Professionals Wise Hub",
-  },
-  description:
-    "Online assignment help, research paper guidance, tutoring and academic consultation for university students in Canada, the USA and Europe.",
-  keywords: ["assignment help", "online tutoring", "research paper guidance", "academic consultation", "accounting assignment help", "assignment help Canada", "online tutor USA"],
-  openGraph: { type: "website", siteName: "Professionals Wise Hub" },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { search } = await getText("global", GLOBAL);
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: search.metaTitle, template: "%s | Professionals Wise Hub" },
+    description: search.metaDescription,
+    keywords: splitList(search.keywords),
+    openGraph: { type: "website", siteName: "Professionals Wise Hub" },
+    robots: { index: true, follow: true },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

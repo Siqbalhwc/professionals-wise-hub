@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { DEFAULT_SETTINGS, SETTING_KEYS, type SiteSettings } from "@/lib/settings";
+import ContentAdmin from "@/components/admin/ContentAdmin";
 import PostsAdmin from "@/components/admin/PostsAdmin";
 import ResourcesAdmin from "@/components/admin/ResourcesAdmin";
 import ResultsAdmin from "@/components/admin/ResultsAdmin";
@@ -132,7 +133,7 @@ function Login() {
 }
 
 function Dashboard({ session }: { session: Session }) {
-  const [tab, setTab] = useState<"contact" | "posts" | "resources" | "results" | "tutors" | "enquiries">("posts");
+  const [tab, setTab] = useState<"content" | "contact" | "posts" | "resources" | "results" | "tutors" | "enquiries">("content");
 
   return (
     <>
@@ -150,6 +151,9 @@ function Dashboard({ session }: { session: Session }) {
       </div>
       <main className="wrap admin-main">
         <div className="tabs" role="tablist">
+          <button className="tab" role="tab" aria-selected={tab === "content"} onClick={() => setTab("content")}>
+            Page content
+          </button>
           <button className="tab" role="tab" aria-selected={tab === "posts"} onClick={() => setTab("posts")}>
             Blog posts
           </button>
@@ -169,6 +173,7 @@ function Dashboard({ session }: { session: Session }) {
             Enquiries
           </button>
         </div>
+        {tab === "content" && <ContentAdmin />}
         {tab === "posts" && <PostsAdmin />}
         {tab === "resources" && <ResourcesAdmin />}
         {tab === "results" && <ResultsAdmin />}

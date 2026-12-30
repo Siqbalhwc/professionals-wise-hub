@@ -6,6 +6,8 @@ import { kindLabel, resourceYoutubeId } from "@/components/ResourceCard";
 import { formatDate, getResource, getResources, resourceIdFromSlug, resourcePath } from "@/lib/content";
 import { getSettings } from "@/lib/settings";
 import { SITE_URL } from "@/lib/site";
+import { STUDY_PAGE } from "@/lib/text/pages";
+import { getText } from "@/lib/text/server";
 import { youtubeEmbedSrc, youtubeThumb } from "@/lib/video";
 
 export const revalidate = 60;
@@ -33,7 +35,7 @@ export default async function StudyItemPage({ params }: Props) {
   const r = await load(slug);
   if (!r) notFound();
 
-  const [settings, others] = await Promise.all([getSettings(), getResources(8)]);
+  const [settings, others, t] = await Promise.all([getSettings(), getResources(8), getText("study", STUDY_PAGE)]);
   const more = others.filter((x) => x.id !== r.id).slice(0, 6);
   const yt = resourceYoutubeId(r);
   const path = resourcePath(r);
@@ -57,7 +59,7 @@ export default async function StudyItemPage({ params }: Props) {
       )}
       <SiteHeader settings={settings} />
       <main className="wrap section stack" style={{ gap: 24, maxWidth: 900 }}>
-        <Crumbs items={[["Study Hub", "/study"], [r.title, path]]} />
+        <Crumbs items={[[t.eyebrow, "/study"], [r.title, path]]} />
         <div className="res-meta">
           <span className="kind">{kindLabel(r.kind)}</span>
           {r.subject && <span className="subject">{r.subject}</span>}
@@ -82,29 +84,29 @@ export default async function StudyItemPage({ params }: Props) {
         {r.kind === "text" && r.body && <div className="text-body prose">{r.body}</div>}
         {(r.kind === "pdf" || r.kind === "link") && fileHref && (
           <a className="btn btn-dark" href={fileHref} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start" }}>
-            {r.kind === "pdf" ? "Open the PDF" : "Open the link"}
+            {r.kind === "pdf" ? t.openPdf : t.openLink}
           </a>
         )}
         {r.kind === "video" && !yt && r.external_url && !r.file_url && (
           <a className="btn btn-dark" href={r.external_url} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start" }}>
-            Watch the video
+            {t.watchVideo}
           </a>
         )}
 
         <QuoteBox
-          title="Want this explained one-to-one?"
-          text="Send your course code, task and deadline. We reply with how we can help and the price."
+          title={t.ctaHeading}
+          text={t.ctaText}
         />
 
         {more.length > 0 && (
           <div className="stack" style={{ gap: 14 }}>
-            <h2 className="card-h">More from the Study Hub</h2>
+            <h2 className="card-h">{t.moreHeading}</h2>
             <div className="tags-light">
               {more.map((m) => (
                 <a className="tag-link" key={m.id} href={resourcePath(m)}>{m.title}</a>
               ))}
             </div>
-            <a href="/study" className="btn btn-line" style={{ alignSelf: "flex-start" }}>Back to the Study Hub</a>
+            <a href="/study" className="btn btn-line" style={{ alignSelf: "flex-start" }}>{t.backButton}</a>
           </div>
         )}
       </main>

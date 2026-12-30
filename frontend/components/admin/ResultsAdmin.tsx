@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import EditRow from "@/components/admin/EditRow";
 import { uploadMedia } from "@/lib/upload";
 import type { StudentResult } from "@/lib/content";
 import { SUBJECTS } from "@/lib/study";
@@ -158,6 +159,15 @@ export default function ResultsAdmin() {
             </div>
             {(r.course || r.term) && <div className="hint">{[r.course, r.term].filter(Boolean).join(" · ")}</div>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <EditRow table="student_results" row={r} onSaved={load} fields={[
+                { key: "student_name", label: "Student name (initials or first name)", required: true, max: 60 },
+                { key: "subject", label: "Subject", required: true, max: 120 },
+                { key: "course", label: "Course", max: 120 },
+                { key: "term", label: "Term", max: 60 },
+                { key: "marks_obtained", label: "Marks obtained", number: true, required: true },
+                { key: "marks_total", label: "Out of", number: true, required: true },
+                { key: "grade", label: "Grade", max: 12 },
+              ]} />
               <button className="btn btn-line btn-sm" onClick={() => togglePublished(r)}>{r.published ? "Hide from site" : "Show on site"}</button>
               <button className="btn btn-line btn-sm" onClick={() => showFirst(r)}>Show first</button>
               <button className="btn btn-line btn-sm" onClick={() => remove(r)}>Delete</button>
